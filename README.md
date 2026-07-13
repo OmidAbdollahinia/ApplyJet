@@ -11,6 +11,11 @@ This repository is the canonical, agent-readable memory for the venture. It exis
 3. Read the file related to the current task.
 4. Check [`sprints/CURRENT.md`](sprints/CURRENT.md) before proposing work.
 
+## Live workspaces
+
+- **Notion:** https://app.notion.com/p/39a3e09bcaf581d597c3ee6275cdc7bb
+- **Miro:** Add the Apply Jet Venture Map URL after the board is created.
+
 ## Tool roles
 
 - **Miro:** visual venture map, stage rooms, workflows, brainstorming.
