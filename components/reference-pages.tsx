@@ -9,6 +9,7 @@ import {
   Scale,
   UserRoundCheck,
 } from "lucide-react";
+import type { CSSProperties } from "react";
 import type { Locale } from "@/lib/i18n";
 import { PublicShell } from "./public-shell";
 
@@ -207,13 +208,42 @@ export function Vision({ locale }: { locale: Locale }) {
 export function DesignSystem({ locale }: { locale: Locale }) {
   const fa = locale === "fa";
   const colors = [
-    ["Midnight", "#071b35"],
-    ["Cobalt", "#2667ff"],
-    ["Mint", "#43d6b2"],
-    ["Amber", "#f3a83b"],
-    ["Coral", "#ef6f64"],
-    ["Lavender", "#9d8cff"],
-  ];
+    ["midnight-950", "#061426"],
+    ["midnight-900", "#0A1F38"],
+    ["midnight-800", "#123052"],
+    ["cobalt-700", "#2448D8"],
+    ["cobalt-600", "#2D5BFF"],
+    ["cobalt-100", "#E8EEFF"],
+    ["mint-600", "#0E9F83"],
+    ["mint-400", "#35D2B1"],
+    ["mint-100", "#E5F8F3"],
+    ["amber-600", "#A96408"],
+    ["amber-400", "#F0A43C"],
+    ["amber-100", "#FFF3DD"],
+    ["coral-600", "#C94C45"],
+    ["coral-400", "#E9685D"],
+    ["coral-100", "#FDE9E7"],
+    ["lavender-500", "#8F7CF6"],
+    ["lavender-100", "#F0EDFF"],
+    ["ink-950", "#0B1F35"],
+    ["ink-700", "#334A62"],
+    ["ink-500", "#62758B"],
+    ["canvas", "#F5F7FA"],
+    ["surface", "#FFFFFF"],
+    ["line", "#DDE5EE"],
+    ["line-strong", "#C6D1DE"],
+  ] as const;
+  const typeSpecimens = [
+    ["display-xl · 72/0.98", "display-xl", fa ? "تصمیم روشن، مسیر مطمئن" : "Evidence for every decision"],
+    ["display-lg · 60/1.02", "display-lg", fa ? "از جست‌وجو تا انتخاب" : "From discovery to decision"],
+    ["heading-1 · 48/1.08", "heading-1", fa ? "برنامهٔ اپلای قابل بررسی" : "A reviewable application plan"],
+    ["heading-2 · 36/1.12", "heading-2", fa ? "شواهد و اقدام بعدی" : "Evidence and next action"],
+    ["heading-3 · 24/1.22", "heading-3", fa ? "وضعیت بررسی" : "Verification status"],
+    ["body-lg · 18/1.65", "body-lg", fa ? "هر توصیه باید ورودی متقاضی، منبع یا قاعده، عدم‌قطعیت، نیاز به بررسی و اقدام بعدی را روشن کند." : "Every recommendation should expose the applicant input, source or rule, uncertainty, verification need, and next action."],
+    ["body-md · 16/1.6", "body-md", fa ? "متن رابط برای خواندن آرام و تصمیم‌گیری دقیق تنظیم شده است." : "Interface copy is tuned for calm reading and precise decisions."],
+    ["metadata · 12/1.4", "metadata", "AJ-101 · 18 JUN 2026 · SOURCE REVIEWED"],
+    ["metric-xl · 40/1", "metric-xl", "72%"],
+  ] as const;
   return (
     <PublicShell locale={locale}>
       <main id="main">
@@ -231,103 +261,125 @@ export function DesignSystem({ locale }: { locale: Locale }) {
           </div>
         </section>
         <section className="section">
-          <div className="shell">
-            <h2>{fa ? "رنگ‌ها" : "Color tokens"}</h2>
-            <div className="cards">
+          <div className="shell foundation-stack">
+            <section className="foundation-section" aria-labelledby="color-tokens">
+              <header>
+                <div className="kicker">{fa ? "معنای ثابت" : "Stable meaning"}</div>
+                <h2 id="color-tokens">{fa ? "توکن‌های رنگ" : "Color tokens"}</h2>
+                <p className="lead">
+                  {fa
+                    ? "کبالت برای اقدام، سبز نعنایی برای پیشرفت تأییدشده، کهربایی برای ابهام، مرجانی برای ریسک و بنفش برای قابلیت‌های آینده است."
+                    : "Cobalt marks action, mint verified progress, amber uncertainty, coral material risk, and lavender future capability."}
+                </p>
+              </header>
+              <div className="token-grid">
               {colors.map(([n, c]) => (
-                <div className="card" key={n}>
-                  <div
-                    style={{ height: 90, borderRadius: 12, background: c }}
-                  />
-                  <h3 style={{ marginTop: 16 }}>{n}</h3>
+                <div className="color-token" key={n}>
+                  <div className="color-token-swatch" style={{ "--token-color": c } as CSSProperties} />
+                  <strong className="title-md">{n}</strong>
                   <code>{c}</code>
                 </div>
               ))}
-            </div>
-            <h2 style={{ marginTop: 60 }}>
-              {fa ? "دکمه‌ها و وضعیت‌ها" : "Buttons and status"}
-            </h2>
-            <div className="actions">
-              <button className="btn primary">
-                {fa ? "اقدام اصلی" : "Primary action"}
-              </button>
-              <button className="btn secondary">
-                {fa ? "اقدام دوم" : "Secondary action"}
-              </button>
-              <button className="btn ghost">
-                {fa ? "بدون پس‌زمینه" : "Ghost action"}
-              </button>
-              <span className="status">
-                <CheckCircle2 size={14} />
-                {fa ? "تأییدشده" : "Verified"}
-              </span>
-              <span className="status warn">
-                <AlertTriangle size={14} />
-                {fa ? "نیازمند بررسی" : "Needs review"}
-              </span>
-            </div>
-            <h2 style={{ marginTop: 60 }}>{fa ? "کنترل‌ها" : "Controls"}</h2>
-            <div className="prose-grid">
-              <label>
-                {fa ? "رشتهٔ هدف" : "Target discipline"}
-                <input
-                  className="control"
-                  placeholder={fa ? "مثلاً علوم داده" : "e.g. Data Science"}
-                />
-              </label>
-              <label>
-                {fa ? "کشور" : "Country"}
-                <select className="control">
-                  <option>Italy</option>
-                  <option>Germany</option>
-                </select>
-              </label>
-              <label>
-                <input type="checkbox" />{" "}
-                {fa ? "فقط بورسیهٔ کامل" : "Fully funded only"}
-              </label>
-            </div>
-            <h2 style={{ marginTop: 60 }}>
-              {fa ? "بازخورد و حالت‌ها" : "Feedback and states"}
-            </h2>
-            <div className="prose-grid">
-              <div className="notice">
-                <Eye />{" "}
-                {fa
-                  ? "تحلیل نمونه؛ پیش از اقدام بررسی شود."
-                  : "Demo analysis; verify before acting."}
               </div>
-              <div className="card">
-                <CircleDashed />
-                <h3>
-                  {fa ? "هنوز دوره‌ای ذخیره نشده" : "No saved programs yet"}
-                </h3>
-                <p>
+            </section>
+
+            <section className="foundation-section" aria-labelledby="type-scale">
+              <header>
+                <div className="kicker">{fa ? "اعتبار برابر دو زبان" : "Equal script authority"}</div>
+                <h2 id="type-scale">{fa ? "نقش‌های تایپوگرافی" : "Typography roles"}</h2>
+                <p className="lead">
                   {fa
-                    ? "جست‌وجو را با کشور و رشته شروع کنید."
-                    : "Begin with country and discipline."}
+                    ? "Vazirmatn برای فارسی با فاصله‌گذاری عادی و ارتفاع خط بیشتر؛ Geist Sans برای انگلیسی و Geist Mono برای شناسه‌ها و داده‌ها."
+                    : "Geist Sans carries English, Vazirmatn gives Persian native proportions, and Geist Mono handles source IDs and compact data."}
                 </p>
+              </header>
+              <div>
+                {typeSpecimens.map(([token, role, copy]) => (
+                  <div className="type-specimen" key={token}>
+                    <span>{token}</span>
+                    <span className={role}>{copy}</span>
+                  </div>
+                ))}
               </div>
-              <div className="card">
-                <FileText />
-                <h3>{fa ? "در حال بررسی مدارک" : "Reviewing evidence"}</h3>
-                <p>
-                  {fa
-                    ? "حالت بارگذاری نمونه با متن توضیحی."
-                    : "Illustrative loading state with explanatory text."}
-                </p>
+            </section>
+
+            <section className="foundation-section" aria-labelledby="surfaces">
+              <header>
+                <div className="kicker">{fa ? "عمق هدفمند" : "Purposeful depth"}</div>
+                <h2 id="surfaces">{fa ? "سطوح، خط‌ها و سایه‌ها" : "Surfaces, borders, and shadows"}</h2>
+              </header>
+              <div className="surface-specimens">
+                <div className="surface-specimen">
+                  <strong className="title-md">{fa ? "بدون سایه" : "No shadow"}</strong>
+                  <p className="body-sm">{fa ? "برای گروه‌بندی عادی اطلاعات" : "Routine information grouping"}</p>
+                </div>
+                <div className="surface-specimen level-1">
+                  <strong className="title-md">Level 1</strong>
+                  <p className="body-sm">{fa ? "سطح تعاملی محصول" : "Interactive product surface"}</p>
+                </div>
+                <div className="surface-specimen level-2">
+                  <strong className="title-md">Level 2</strong>
+                  <p className="body-sm">{fa ? "ترکیب شناور عمومی" : "Public floating composition"}</p>
+                </div>
               </div>
-            </div>
-            <h2 style={{ marginTop: 60 }}>
-              {fa ? "نمونهٔ راست‌به‌چپ" : "RTL example"}
-            </h2>
-            <div className="card" dir="rtl">
-              <h3>توصیهٔ توضیح‌پذیر</h3>
-              <p>
-                فاصله‌گذاری، جهت آیکن و ترتیب اطلاعات با راست‌به‌چپ سازگار است.
-              </p>
-              <button className="btn primary">نمایش شواهد</button>
-            </div>
+            </section>
+
+            <section className="foundation-section" aria-labelledby="controls">
+              <header>
+                <div className="kicker">{fa ? "رابط دقیق" : "Quiet precision"}</div>
+                <h2 id="controls">{fa ? "کنترل‌ها و وضعیت‌ها" : "Controls and status"}</h2>
+              </header>
+              <div className="foundation-actions">
+                <button className="btn primary">{fa ? "اقدام اصلی" : "Primary action"}</button>
+                <button className="btn secondary">{fa ? "اقدام دوم" : "Secondary action"}</button>
+                <button className="btn secondary selected" aria-pressed="true">{fa ? "کنترل انتخاب‌شده" : "Selected control"}</button>
+                <button className="btn ghost">{fa ? "اقدام آرام" : "Quiet action"}</button>
+              </div>
+              <div className="foundation-actions">
+                <span className="status"><CheckCircle2 size={14} />{fa ? "تأییدشده" : "Verified"}</span>
+                <span className="status warn"><AlertTriangle size={14} />{fa ? "نیازمند بررسی" : "Needs review"}</span>
+                <span className="status danger"><AlertTriangle size={14} />{fa ? "ریسک مهم" : "Material risk"}</span>
+                <span className="status future"><CircleDashed size={14} />{fa ? "آینده و اکتشافی" : "Future / exploratory"}</span>
+              </div>
+              <div className="prose-grid">
+                <label className="field">
+                  <span>{fa ? "رشتهٔ هدف" : "Target discipline"}</span>
+                  <input className="control" placeholder={fa ? "مثلاً علوم داده" : "e.g. Data Science"} />
+                </label>
+                <label className="field">
+                  <span>{fa ? "کشور" : "Country"}</span>
+                  <select className="control" defaultValue="Italy">
+                    <option>Italy</option>
+                    <option>Germany</option>
+                  </select>
+                </label>
+                <label className="checkbox-field">
+                  <input type="checkbox" />
+                  <span>{fa ? "فقط فرصت‌های دارای حمایت مالی" : "Funding-supported opportunities only"}</span>
+                </label>
+              </div>
+              <div className="prose-grid">
+                <div className="notice"><Eye size={18} />{fa ? "تحلیل نمونه؛ پیش از اقدام، منبع و تاریخ بازبینی را بررسی کنید." : "Illustrative analysis—check the source and review date before acting."}</div>
+                <div className="card state-card"><CircleDashed /><div><h3>{fa ? "هنوز دوره‌ای ذخیره نشده" : "No saved programs yet"}</h3><p>{fa ? "جست‌وجو را با کشور و رشته شروع کنید." : "Begin with country and discipline."}</p></div></div>
+                <div className="card state-card"><FileText /><div><h3>{fa ? "در حال بررسی شواهد" : "Reviewing evidence"}</h3><p>{fa ? "این حالت باید همراه با توضیح روشن باشد." : "This state always includes a clear explanation."}</p></div></div>
+              </div>
+            </section>
+
+            <section className="foundation-section" aria-labelledby="rtl-example">
+              <header>
+                <div className="kicker">RTL</div>
+                <h2 id="rtl-example">{fa ? "نمونهٔ بومی فارسی" : "Native Persian example"}</h2>
+              </header>
+              <div className="card rtl-specimen" dir="rtl">
+                <div>
+                  <span className="status warn">نیازمند بررسی</span>
+                  <h3>توصیهٔ توضیح‌پذیر</h3>
+                  <p>شرط معدل با اطلاعات فعلی متقاضی تطبیق داده شده، اما منبع دانشگاه باید دوباره بررسی شود.</p>
+                  <p className="metadata"><bdi>AJ-SRC-204</bdi> · بازبینی ۲۴ خرداد ۱۴۰۵</p>
+                </div>
+                <button className="btn primary">نمایش شواهد</button>
+              </div>
+            </section>
           </div>
         </section>
       </main>
