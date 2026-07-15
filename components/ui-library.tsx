@@ -39,14 +39,15 @@ type ButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "className" | "
   variant?: ButtonVariant;
   size?: ButtonSize;
   loading?: boolean;
+  loadingLabel?: string;
   leadingIcon?: ReactNode;
 };
 
-export function Button({ children, variant = "secondary", size = "medium", loading = false, leadingIcon, disabled, ...props }: ButtonProps) {
+export function Button({ children, variant = "secondary", size = "medium", loading = false, loadingLabel = "Loading", leadingIcon, disabled, ...props }: ButtonProps) {
   return (
     <button {...props} className={`ui-button ${variant} ${size}`} disabled={disabled || loading} aria-busy={loading || undefined}>
       <span className="ui-button-content">{loading ? <span className="ui-spinner" aria-hidden="true" /> : leadingIcon}<span>{children}</span></span>
-      {loading ? <span className="sr-only">Loading</span> : null}
+      {loading ? <span className="sr-only">{loadingLabel}</span> : null}
     </button>
   );
 }
@@ -280,10 +281,16 @@ export class ErrorBoundary extends Component<{ children: ReactNode; fallback: Re
   render() { return this.state.failed ? this.props.fallback : this.props.children; }
 }
 
-export function Toast({ type = "information", title, message, dismissLabel, onDismiss }: { type?: "information" | "success" | "error"; title: string; message: string; dismissLabel: string; onDismiss?: () => void }) {
-  return <section className={`ui-toast ${type}`} role="status"><span>{type === "success" ? <VerifiedIcon size={18} /> : type === "error" ? <MissingEvidenceIcon size={18} /> : <EvidenceIcon size={18} />}</span><div><strong>{title}</strong><p>{message}</p></div>{onDismiss ? <IconButton label={dismissLabel} icon={<CloseIcon size={15} />} onClick={onDismiss} /> : null}</section>;
+export function Toast({ type = "information", title, message, dismissLabel, durationMs = 5000, onDismiss }: { type?: "information" | "success" | "error"; title: string; message: string; dismissLabel: string; durationMs?: number; onDismiss?: () => void }) {
+  const [paused, setPaused] = useState(false);
+  useEffect(() => {
+    if (!onDismiss || paused) return;
+    const timer = window.setTimeout(onDismiss, Math.max(5000, durationMs));
+    return () => window.clearTimeout(timer);
+  }, [durationMs, onDismiss, paused]);
+  return <section className={`ui-toast ${type}`} role="status" aria-live="polite" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocusCapture={() => setPaused(true)} onBlurCapture={() => setPaused(false)}><span>{type === "success" ? <VerifiedIcon size={18} /> : type === "error" ? <MissingEvidenceIcon size={18} /> : <EvidenceIcon size={18} />}</span><div><strong>{title}</strong><p>{message}</p></div>{onDismiss ? <IconButton label={dismissLabel} icon={<CloseIcon size={15} />} onClick={onDismiss} /> : null}</section>;
 }
 
-export function LoadingSkeleton({ lines = 3, label = "Loading" }: { lines?: number; label?: string }) {
-  return <div className="ui-skeleton" role="status" aria-label={label}><i className="media" />{Array.from({ length: lines }, (_, index) => <i className="line" key={index} />)}<span className="sr-only">{label}</span></div>;
+export function LoadingSkeleton({ lines = 3, label = "Loading sample records", geometry = "list" }: { lines?: number; label?: string; geometry?: "list" | "card" | "table" }) {
+  return <div className={`ui-skeleton ${geometry}`} role="status" aria-live="polite" aria-label={label}><i className="media" />{Array.from({ length: lines }, (_, index) => <i className="line" key={index} />)}<span className="ui-skeleton-copy">{label}</span></div>;
 }

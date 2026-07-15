@@ -24,6 +24,7 @@ import {
 import { PublicShell } from "./public-shell";
 import { ComponentLibraryDocumentation } from "./component-library-docs";
 import { DataVisualizationSystem } from "./data-visualization-system";
+import { StateFeedbackSystem } from "./state-feedback-system";
 
 const vision = [
   [
@@ -345,10 +346,10 @@ export function DesignSystem({ locale }: { locale: Locale }) {
                 <h2 id="controls">{fa ? "کنترل‌ها و وضعیت‌ها" : "Controls and status"}</h2>
               </header>
               <div className="foundation-actions">
-                <button className="btn primary">{fa ? "اقدام اصلی" : "Primary action"}</button>
-                <button className="btn secondary">{fa ? "اقدام دوم" : "Secondary action"}</button>
-                <button className="btn secondary selected" aria-pressed="true">{fa ? "کنترل انتخاب‌شده" : "Selected control"}</button>
-                <button className="btn ghost">{fa ? "اقدام آرام" : "Quiet action"}</button>
+                <span className="btn primary">{fa ? "اقدام اصلی" : "Primary action"}</span>
+                <span className="btn secondary">{fa ? "اقدام دوم" : "Secondary action"}</span>
+                <span className="btn secondary selected">{fa ? "کنترل انتخاب‌شده" : "Selected control"}</span>
+                <span className="btn ghost">{fa ? "اقدام آرام" : "Quiet action"}</span>
               </div>
               <div className="foundation-actions">
                 <span className="status"><VerifiedIcon size={16} />{fa ? "تأییدشده" : "Verified"}</span>
@@ -392,7 +393,7 @@ export function DesignSystem({ locale }: { locale: Locale }) {
                   <p>شرط معدل با اطلاعات فعلی متقاضی تطبیق داده شده، اما منبع دانشگاه باید دوباره بررسی شود.</p>
                   <p className="metadata"><bdi>AJ-SRC-204</bdi> · بازبینی ۲۴ خرداد ۱۴۰۵</p>
                 </div>
-                <button className="btn primary">نمایش شواهد</button>
+                <span className="btn primary">نمایش شواهد</span>
               </div>
             </section>
 
@@ -482,6 +483,7 @@ export function DesignSystem({ locale }: { locale: Locale }) {
 
             <ComponentLibraryDocumentation locale={locale} />
             <DataVisualizationSystem locale={locale} />
+            <StateFeedbackSystem locale={locale} />
           </div>
         </section>
       </main>

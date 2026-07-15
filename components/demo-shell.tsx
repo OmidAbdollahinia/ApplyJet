@@ -21,12 +21,12 @@ import {
   HelpIcon,
   IntelligenceLayerIcon,
   MenuIcon,
-  NotificationIcon,
   ProgramDiscoveryIcon,
   SearchIcon,
   StrategyEngineIcon,
 } from "./icons";
 import { LocaleLink } from "./locale-link";
+import { NotificationCenter } from "./notification-center";
 
 const links = [
   ["overview", StrategyEngineIcon],
@@ -271,9 +271,7 @@ export function DemoShell({
           </button>
           <div className="topbar-end">
             <span className="status topbar-cycle">{fa ? "چرخهٔ ۲۰۲۷" : "2027 cycle"}</span>
-            <button className="btn ghost icon-btn" aria-label={fa ? "اعلان‌ها" : "Notifications"}>
-              <NotificationIcon size={20} />
-            </button>
+            <NotificationCenter locale={locale} />
             <div className="topbar-language"><LocaleLink locale={locale} /></div>
             <span className="applicant-avatar topbar-avatar" role="img" aria-label={fa ? "سارا محمدی" : "Sara Mohammadi"}>SM</span>
           </div>

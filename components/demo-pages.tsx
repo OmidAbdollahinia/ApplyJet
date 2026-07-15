@@ -46,6 +46,8 @@ const localTerm = (value: string, fa: boolean) =>
 export function Overview({ locale, applicantName = "Sara" }: { locale: Locale; applicantName?: string }) {
   const fa = locale === "fa";
   const [assistantTopic, setAssistantTopic] = useState(0);
+  const [completedPriorities, setCompletedPriorities] = useState<number[]>([]);
+  const [priorityFeedback, setPriorityFeedback] = useState<string | null>(null);
   const priorities = fa
     ? [
         { title: "شرح رسمی درس الگوریتم‌ها را اضافه کنید", context: "بررسی شرایط · Politecnico Aurora", owner: "سارا", due: "۲۷ تیر", dependency: "تطبیق درس با ریزنمرات", risk: "مانع بررسی شرایط", emphasized: true },
@@ -111,7 +113,8 @@ export function Overview({ locale, applicantName = "Sara" }: { locale: Locale; a
         <div className="overview-primary-rail">
           <section className="overview-zone priorities-zone" aria-labelledby="priorities-title">
             <header><div><span className="metadata">{fa ? "اقدام فوری" : "Urgent action"}</span><h2 id="priorities-title">{fa ? "اولویت‌های امروز" : "Today’s priorities"}</h2></div><span className="status">3</span></header>
-            <div className="priority-list">{priorities.map((task,index)=><article className={`priority-row ${task.emphasized?"recommended":""}`} key={task.title}><button className="priority-state" aria-label={fa?`تکمیل: ${task.title}`:`Complete: ${task.title}`} aria-pressed="false"><span /></button><div className="priority-output"><strong>{task.title}</strong><small>{task.context}</small></div><dl><div><dt>{fa?"مالک":"Owner"}</dt><dd>{task.owner}</dd></div><div><dt>{fa?"مهلت":"Due"}</dt><dd>{task.due}</dd></div></dl><div className="priority-dependency"><small>{fa?"وابستگی":"Dependency"}</small><span>{task.dependency}</span>{task.risk?<b><WarningIcon size={14}/>{task.risk}</b>:null}</div>{index===0?<span className="recommended-label">{fa?"اقدام نخست پیشنهادی":"Recommended first"}</span>:null}</article>)}</div>
+            <div className="priority-list">{priorities.map((task,index)=>{ const complete = completedPriorities.includes(index); return <article className={`priority-row ${task.emphasized?"recommended":""} ${complete ? "complete" : ""}`} key={task.title}><button className="priority-state" type="button" aria-label={complete ? (fa ? `بازکردن دوباره: ${task.title}` : `Reopen: ${task.title}`) : (fa?`تکمیل: ${task.title}`:`Complete: ${task.title}`)} aria-pressed={complete} onClick={() => { setCompletedPriorities((current) => complete ? current.filter((item) => item !== index) : [...current, index]); setPriorityFeedback(complete ? (fa ? "وظیفه دوباره باز شد؛ داده‌های نمونه حفظ شده‌اند." : "Task reopened; illustrative data is preserved.") : (fa ? "وظیفه به‌صورت محلی کامل شد؛ هیچ اقدام بیرونی انجام نشد." : "Task completed locally; no external action was taken.")); }}><span>{complete ? <VerifiedIcon size={13} /> : null}</span></button><div className="priority-output"><strong>{task.title}</strong><small>{task.context}</small></div><dl><div><dt>{fa?"مالک":"Owner"}</dt><dd>{task.owner}</dd></div><div><dt>{fa?"مهلت":"Due"}</dt><dd>{task.due}</dd></div></dl><div className="priority-dependency"><small>{fa?"وابستگی":"Dependency"}</small><span>{task.dependency}</span>{task.risk?<b><WarningIcon size={14}/>{task.risk}</b>:null}</div>{index===0?<span className="recommended-label">{fa?"اقدام نخست پیشنهادی":"Recommended first"}</span>:null}</article>;})}</div>
+            {priorityFeedback ? <p className="priority-feedback" role="status"><VerifiedIcon size={14} />{priorityFeedback}</p> : null}
           </section>
 
           <section className="overview-zone decisions-zone" aria-labelledby="decisions-title">
@@ -331,10 +334,10 @@ export function ModulePage({
                 ? "ابتدا ابهام دارای بیشترین اثر را برطرف کنید؛ سپس سبد دوره‌ها را دوباره بررسی کنید."
                 : "Resolve the highest-impact uncertainty first, then review the program portfolio again."}
             </p>
-            <button className="btn primary">
+            <Link className="btn primary" href={`/${locale}/demo/evidence-vault`}>
               {fa ? "نمایش شواهد" : "View evidence"}
               <ChevronInlineEndIcon size={16} />
-            </button>
+            </Link>
           </section>
         </div>
       )}

@@ -1,5 +1,6 @@
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, describe, expect, it } from "vitest";
 import {
   ApplicationStudio,
   type StudioModule,
@@ -19,6 +20,8 @@ const modules: StudioModule[] = [
   "research-proposal",
   "final-audit",
 ];
+
+afterEach(cleanup);
 
 describe("application studio experience", () => {
   it("uses the same eight-section shell and illustrative disclosure everywhere", () => {
@@ -95,6 +98,14 @@ describe("application studio experience", () => {
     expect(markup).toContain("statement-mobile-modes");
     expect(markup).toContain("Applicant-authored");
     expect(markup).toContain("<textarea");
+  });
+
+  it("selects linked statement evidence with visible feedback", () => {
+    render(<ApplicationStudio locale="en" module="statement" />);
+    const evidence = screen.getByRole("button", { name: "Thesis report · evaluation" });
+    fireEvent.click(evidence);
+    expect(evidence.getAttribute("aria-pressed")).toBe("true");
+    expect(screen.getByRole("status").textContent).toContain("Thesis evaluation evidence selected");
   });
 
   it("requires explicit reminder approval and marks proposal citations incomplete", () => {
