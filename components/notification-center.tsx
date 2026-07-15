@@ -108,7 +108,7 @@ export function NotificationCenter({ locale }: { locale: Locale }) {
               <div>{demoNotifications.filter((item) => item.group === group).map((item) => {
                 const Icon = typeIcons[item.type];
                 const read = readIds.includes(item.id);
-                return <button className={`notification-item ${read ? "read" : "unread"}`} type="button" aria-label={`${item.title[index]} · ${read ? t("Read", "خوانده‌شده") : t("Mark as read", "خواندن اعلان")}`} aria-pressed={read} onClick={() => markRead(item.id)} key={item.id}><span><Icon size={19} /></span><span><strong>{item.title[index]}</strong><small>{item.program}</small><time>{item.time[index]}</time></span><i aria-hidden="true" /></button>;
+                return <button className={`notification-item ${read ? "read" : "unread"}`} type="button" aria-label={`${item.title[index]} · ${read ? t("Read", "خوانده‌شده") : t("Mark as read", "خواندن اعلان")}`} aria-pressed={read} onClick={() => markRead(item.id)} key={item.id}><span><Icon size={19} /></span><span><strong>{item.title[index]}</strong><small><bdi dir="auto">{item.program}</bdi></small><time>{item.time[index]}</time></span><i aria-hidden="true" /></button>;
               })}</div>
             </section>
           ))}

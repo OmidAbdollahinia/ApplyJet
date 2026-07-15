@@ -807,7 +807,7 @@ export function ProgramDiscovery({ locale }: { locale: Locale }) {
                 <ul>
                   {shown.map((program) => (
                     <li key={program.id}>
-                      <span><strong>{program.name}</strong><small>{program.university} · {localCountry(program.country, fa)}</small></span>
+                      <span><strong><bdi dir="auto">{program.name}</bdi></strong><small><bdi dir="auto">{program.university}</bdi> · {localCountry(program.country, fa)}</small></span>
                       <StatusPill program={program} fa={fa} />
                     </li>
                   ))}
@@ -820,8 +820,8 @@ export function ProgramDiscovery({ locale }: { locale: Locale }) {
                 <article className="program-result" key={program.id}>
                   <div className="program-result-identity">
                     <span className="metadata">{program.id} · {localCountry(program.country, fa)} · {localDegree(program.degree, fa)}</span>
-                    <h2>{program.name}</h2>
-                    <p>{program.university} · {localDiscipline(program.discipline, fa)}</p>
+                    <h2><bdi dir="auto">{program.name}</bdi></h2>
+                    <p><bdi dir="auto">{program.university}</bdi> · {localDiscipline(program.discipline, fa)}</p>
                     <strong>{localFitSummary(program, fa)}</strong>
                     <small><WarningIcon size={14} />{localUncertainty(program, fa)}</small>
                   </div>
@@ -872,7 +872,7 @@ export function ProgramDiscovery({ locale }: { locale: Locale }) {
             <span><strong>{fa ? `${compared.length} دوره انتخاب شد` : `${compared.length} selected`}</strong><small>{compared.length < 2 ? (fa ? "یک دورهٔ دیگر برای مقایسه انتخاب کنید." : "Select one more program to compare.") : fa ? "آمادهٔ مقایسهٔ بده‌بستان‌ها" : "Ready to compare trade-offs"}</small></span>
           </div>
           <div className="compare-tray-titles">
-            {selectedPrograms.map((program) => <span key={program.id}>{program.name}<button type="button" aria-label={fa ? `حذف ${program.name}` : `Remove ${program.name}`} onClick={() => toggleCompared(program.id)}><CloseIcon size={12} /></button></span>)}
+            {selectedPrograms.map((program) => <span key={program.id}><bdi dir="auto">{program.name}</bdi><button type="button" aria-label={fa ? `حذف ${program.name}` : `Remove ${program.name}`} onClick={() => toggleCompared(program.id)}><CloseIcon size={12} /></button></span>)}
           </div>
           <button
             className="btn primary"
@@ -916,7 +916,7 @@ export function ProgramDiscovery({ locale }: { locale: Locale }) {
           <section className="program-compare-dialog" role="dialog" aria-modal="true" aria-labelledby="program-compare-title" ref={comparisonRef}>
             <header><div><span className="metadata">{fa ? "۲ تا ۴ دوره" : "2–4 programs"}</span><h2 id="program-compare-title">{fa ? "مقایسهٔ بده‌بستان‌های سبد" : "Portfolio trade-off comparison"}</h2><p>{fa ? "شواهد و تلاش را مقایسه کنید؛ این جدول بهترین گزینه را به‌جای شما انتخاب نمی‌کند." : "Compare evidence and effort; this table does not choose a best option for you."}</p></div><button className="btn ghost icon-btn" type="button" aria-label={fa ? "بستن مقایسه" : "Close comparison"} onClick={closeComparison}><CloseIcon /></button></header>
             <div className="program-compare-table" role="table">
-              <div className="compare-row compare-head" role="row"><strong>{fa ? "بده‌بستان" : "Trade-off"}</strong>{selectedPrograms.map((program) => <strong key={program.id}>{program.name}</strong>)}</div>
+              <div className="compare-row compare-head" role="row"><strong>{fa ? "بده‌بستان" : "Trade-off"}</strong>{selectedPrograms.map((program) => <strong key={program.id}><bdi dir="auto">{program.name}</bdi></strong>)}</div>
               {[
                 [fa ? "شرایط" : "Eligibility", (program: Program) => localStatus(program.status, fa)],
                 [fa ? "تأمین مالی" : "Funding", (program: Program) => localFunding(program.funding, fa)],
@@ -1040,7 +1040,7 @@ export function ProgramDetail({ locale }: { locale: Locale }) {
   return (
     <div className="program-detail-page">
       <header className="program-detail-header">
-        <div><span className="metadata">{localCountry(program.country, fa)} · {localDegree(program.degree, fa)} · {program.id}</span><h1>{program.name}</h1><p>{program.university}</p><div><span className="status">{fa ? "دادهٔ نمونه" : "Illustrative data"}</span><span><DeadlineIcon size={15} />{fa ? "نزدیک‌ترین مهلت" : "Nearest deadline"}: {localDeadline(program, fa)}</span></div></div>
+        <div><span className="metadata">{localCountry(program.country, fa)} · {localDegree(program.degree, fa)} · {program.id}</span><h1><bdi dir="auto">{program.name}</bdi></h1><p><bdi dir="auto">{program.university}</bdi></p><div><span className="status">{fa ? "دادهٔ نمونه" : "Illustrative data"}</span><span><DeadlineIcon size={15} />{fa ? "نزدیک‌ترین مهلت" : "Nearest deadline"}: {localDeadline(program, fa)}</span></div></div>
         <button className={`btn secondary ${saved ? "saved" : ""}`} type="button" aria-pressed={saved} onClick={toggleSaved}><BookmarkIcon size={17} />{saved ? (fa ? "ذخیره شد" : "Saved") : fa ? "ذخیره" : "Save program"}</button>
       </header>
 
