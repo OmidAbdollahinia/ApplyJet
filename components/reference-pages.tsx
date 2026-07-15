@@ -23,6 +23,7 @@ import {
 } from "./icons";
 import { PublicShell } from "./public-shell";
 import { ComponentLibraryDocumentation } from "./component-library-docs";
+import { DataVisualizationSystem } from "./data-visualization-system";
 
 const vision = [
   [
@@ -480,6 +481,7 @@ export function DesignSystem({ locale }: { locale: Locale }) {
             </section>
 
             <ComponentLibraryDocumentation locale={locale} />
+            <DataVisualizationSystem locale={locale} />
           </div>
         </section>
       </main>

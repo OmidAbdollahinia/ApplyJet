@@ -127,7 +127,7 @@ export function ComponentLibraryDocumentation({ locale }: { locale: Locale }) {
   return (
     <div className="component-library">
       <nav className="component-library-nav" aria-label={t("Component library sections", "بخش‌های کتابخانهٔ اجزا")}>
-        <a href="#actions">{t("Actions", "اقدام‌ها")}</a><a href="#surfaces">{t("Surfaces", "سطوح")}</a><a href="#overlays">{t("Overlays", "پوشش‌ها")}</a><a href="#data-components">{t("Data", "داده")}</a><a href="#component-catalog">{t("Catalog", "فهرست")}</a>
+        <a href="#actions">{t("Actions", "اقدام‌ها")}</a><a href="#surfaces">{t("Surfaces", "سطوح")}</a><a href="#overlays">{t("Overlays", "پوشش‌ها")}</a><a href="#data-components">{t("Data", "داده")}</a><a href="#component-catalog">{t("Catalog", "فهرست")}</a><a href="#data-visualization">{t("Visualization", "مصورسازی")}</a>
       </nav>
 
       <section className="component-showcase" id="actions">
