@@ -34,6 +34,7 @@ const faTerms: Record<string, string> = {
   "Potential match": "تطبیق احتمالی",
   "Verify rule": "نیازمند بررسی قاعده",
   "Separate application": "درخواست جداگانه",
+  "Automatic consideration": "بررسی خودکار",
   "Admission-dependent": "وابسته به پذیرش",
   "Tuition + stipend": "شهریه و کمک‌هزینه",
   "Tuition waiver": "معافیت از شهریه",
@@ -272,7 +273,7 @@ export function ModulePage({
                   {s.country} · {localTerm(s.relationship, fa)}
                 </small>
                 <h3>{s.name}</h3>
-                <p>{localTerm(s.coverage, fa)}</p>
+                <p>{s.benefitSummary}</p>
               </div>
               <span
                 className={`status ${s.status !== "Potential match" ? "warn" : ""}`}

@@ -116,6 +116,7 @@ export function DemoShell({
     ? {
         readiness: "ارزیابی آمادگی",
         "program-detail": "جزئیات دوره",
+        "funding-detail": "جزئیات تأمین مالی",
         eligibility: "بررسی شرایط رسمی",
         portfolio: "راهبرد سبد دوره‌ها",
         supervisors: "جست‌وجوی استاد",
@@ -129,6 +130,7 @@ export function DemoShell({
     : {
         readiness: "Readiness diagnosis",
         "program-detail": "Program details",
+        "funding-detail": "Funding details",
         eligibility: "Eligibility audit",
         portfolio: "Portfolio strategy",
         supervisors: "Supervisor intelligence",

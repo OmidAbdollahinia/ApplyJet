@@ -32,6 +32,35 @@ export type Program = {
   uncertainty: string;
 };
 
+export type FundingStatus =
+  | "Potential match"
+  | "Verify rule"
+  | "Not matched";
+
+export type Scholarship = {
+  id: string;
+  name: string;
+  type: "Regional grant" | "Merit award" | "Research waiver";
+  country: string;
+  nationalityScope: "Iranian applicants" | "International" | "Non-EU";
+  degree: "Master's" | "Bachelor's";
+  discipline: "All disciplines" | "STEM" | "Data and AI";
+  tuitionCoverage: "Full" | "Partial" | "None";
+  tuitionValue: number;
+  stipendMonthly: number;
+  durationMonths: 10 | 12;
+  relationship: "Separate application" | "Automatic consideration";
+  returnHomeObligation: boolean;
+  admissionDependency: boolean;
+  deadline: string;
+  status: FundingStatus;
+  benefitSummary: string;
+  uncertainty: string;
+  evidenceConfidence: "High" | "Medium" | "Needs review";
+  evidenceReviewed: string;
+  cannotCombineWith: string[];
+};
+
 const seeds = [
   ["Politecnico Aurora", "Data Science & Engineering", "Italy", "Data Science", 3900, "Strong", "Eligible"],
   ["Rhine Institute of Technology", "Artificial Intelligence", "Germany", "Artificial Intelligence", 0, "Possible", "Conditional"],
@@ -100,6 +129,62 @@ export const programs: Program[] = seeds.map((p, i) => {
   };
 });
 
-export const scholarships = Array.from({ length: 10 }, (_, i) => ({ id: `FS-${i + 1}`, name: ["Regional Study Grant", "Global Excellence Award", "Research Pathway Waiver", "International Talent Stipend", "Academic Merit Grant"][i % 5], country: ["Italy", "Germany", "Sweden", "Netherlands", "Norway"][i % 5], coverage: i % 3 === 0 ? "Tuition + stipend" : i % 3 === 1 ? "Tuition waiver" : "Partial stipend", relationship: i % 2 ? "Separate application" : "Admission-dependent", status: i < 4 ? "Potential match" : "Verify rule" }));
+export const scholarships: Scholarship[] = Array.from(
+  { length: 10 },
+  (_, i) => {
+    const tuitionCoverage: Scholarship["tuitionCoverage"] =
+      i % 3 === 0 ? "Full" : i % 3 === 1 ? "Partial" : "None";
+    const stipendMonthly = i % 3 === 2 ? 900 : i % 3 === 0 ? 600 : 0;
+    const status: FundingStatus =
+      i < 4 ? "Potential match" : i === 9 ? "Not matched" : "Verify rule";
+    return {
+      id: `FS-${i + 1}`,
+      name: [
+        "Regional Study Grant",
+        "Global Excellence Award",
+        "Research Pathway Waiver",
+        "International Talent Stipend",
+        "Academic Merit Grant",
+      ][i % 5],
+      type: i % 3 === 0 ? "Regional grant" : i % 3 === 1 ? "Merit award" : "Research waiver",
+      country: ["Italy", "Germany", "Sweden", "Netherlands", "Norway"][i % 5],
+      nationalityScope:
+        i % 3 === 0
+          ? "Iranian applicants"
+          : i % 3 === 1
+            ? "International"
+            : "Non-EU",
+      degree: i === 8 ? "Bachelor's" : "Master's",
+      discipline: i % 3 === 0 ? "All disciplines" : i % 3 === 1 ? "STEM" : "Data and AI",
+      tuitionCoverage,
+      tuitionValue:
+        tuitionCoverage === "Full" ? 14000 : tuitionCoverage === "Partial" ? 6000 : 0,
+      stipendMonthly,
+      durationMonths: i % 2 === 0 ? 12 : 10,
+      relationship: i % 2 === 0 ? "Automatic consideration" : "Separate application",
+      returnHomeObligation: i % 4 === 3,
+      admissionDependency: i % 2 === 0,
+      deadline: `Illustrative · ${8 + i} Dec 2026`,
+      status,
+      benefitSummary:
+        tuitionCoverage === "Full"
+          ? "Illustrative full tuition coverage with a conditional living-cost component."
+          : tuitionCoverage === "Partial"
+            ? "Illustrative tuition reduction; living costs remain applicant-funded."
+            : "Illustrative monthly stipend with no stated tuition waiver.",
+      uncertainty:
+        status === "Potential match"
+          ? "The income year and combination rule still require official verification."
+          : status === "Verify rule"
+            ? "Nationality or admission-dependency wording remains unresolved."
+            : "The current illustrative nationality rule does not match Sara’s profile.",
+      evidenceConfidence:
+        status === "Potential match" ? "High" : status === "Verify rule" ? "Medium" : "Needs review",
+      evidenceReviewed: `Illustratively reviewed ${4 + (i % 8)} Jul 2026`,
+      cannotCombineWith:
+        i === 0 ? ["FS-2"] : i === 1 ? ["FS-1"] : i === 2 ? ["FS-4"] : i === 3 ? ["FS-3"] : [],
+    };
+  },
+);
 
 export const applicant = { name: "Sara Mohammadi", nationality: "Iranian", degree: "BSc Computer Engineering", target: "MSc Data Science or AI", countries: ["Italy", "Germany"], fundingNeed: "High", test: "IELTS 7.0", gpa: "16.8 / 20", experience: "1 internship · 2 academic projects", intake: "Next academic year" };
