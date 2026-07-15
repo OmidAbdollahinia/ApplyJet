@@ -1,11 +1,10 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import {
   AmbiguousIcon,
   ApplicantProfileIcon,
   ChevronInlineEndIcon,
-  CloseIcon,
   DeadlineIcon,
   DocumentVaultIcon,
   EvidenceIcon,
@@ -14,7 +13,6 @@ import {
   MoreIcon,
   ProgramDiscoveryIcon,
   ProvenanceIcon,
-  SearchIcon,
   SimulatedIcon,
   StrategyEngineIcon,
   VerifiedIcon,
@@ -25,9 +23,11 @@ import type { Locale } from "@/lib/i18n";
 
 const faTerms: Record<string, string> = {
   Eligible: "واجد شرایط",
+  "Likely eligible": "احتمالاً واجد شرایط",
   Conditional: "مشروط",
   Ambiguous: "مبهم",
   "Missing evidence": "مدرک ناقص",
+  "Not eligible": "فاقد شرایط",
   Strong: "قوی",
   Possible: "ممکن",
   Limited: "محدود",
@@ -143,165 +143,6 @@ export function Overview({ locale }: { locale: Locale }) {
       </details>
 
       <details className="dashboard-state-reference"><summary>{fa?"نمایش حالت‌های فضای کار":"Preview workspace states"}</summary><div><article className="state-empty"><ProgramDiscoveryIcon size={20}/><strong>{fa?"خالی":"Empty"}</strong><small>{fa?"هنوز دوره‌ای ذخیره نشده":"No programs saved yet"}</small></article><article className="state-loading"><span/><strong>{fa?"در حال بارگذاری":"Loading"}</strong><small>{fa?"در حال آماده‌سازی دادهٔ نمونه":"Preparing illustrative data"}</small></article><article className="state-offline"><WarningIcon size={20}/><strong>{fa?"آفلاین":"Offline"}</strong><small>{fa?"آخرین وضعیت محلی نمایش داده می‌شود":"Showing the last local state"}</small></article><article className="state-partial"><AmbiguousIcon size={20}/><strong>{fa?"جزئی":"Partial"}</strong><small>{fa?"۲ منبع هنوز بررسی نشده":"2 sources remain unverified"}</small></article><article className="state-completed"><VerifiedIcon size={20}/><strong>{fa?"تکمیل‌شده":"Completed"}</strong><small>{fa?"خروجی و شواهد ثبت شد":"Output and evidence recorded"}</small></article></div></details>
-    </>
-  );
-}
-
-export function Programs({ locale }: { locale: Locale }) {
-  const fa = locale === "fa";
-  const [country, setCountry] = useState("All");
-  const [saved, setSaved] = useState<string[]>([]);
-  const [evidence, setEvidence] = useState<(typeof programs)[0] | null>(null);
-  const shown = useMemo(
-    () =>
-      country === "All"
-        ? programs
-        : programs.filter((p) => p.country === country),
-    [country],
-  );
-  return (
-    <>
-      <div style={{ marginTop: 24 }}>
-        <span className="status">
-          {fa ? "۱۵ رکورد نمونه" : "15 illustrative records"}
-        </span>
-        <h1>{fa ? "جست‌وجوی دوره" : "Program discovery"}</h1>
-        <p className="lead">
-          {fa
-            ? "تناسب، شرایط رسمی، هزینه و وضعیت منابع را کنار هم ببینید."
-            : "Review fit, formal eligibility, cost, and evidence status together."}
-        </p>
-      </div>
-      <div className="filters">
-        <label className="control">
-          <SearchIcon size={16} />{" "}
-          <input
-            style={{ border: 0, outline: 0 }}
-            placeholder={fa ? "جست‌وجوی دوره" : "Search programs"}
-          />
-        </label>
-        <select
-          className="control"
-          value={country}
-          onChange={(e) => setCountry(e.target.value)}
-          aria-label={fa ? "کشور" : "Country"}
-        >
-          {["All", "Italy", "Germany", "Netherlands", "Norway", "Sweden"].map(
-            (x) => (
-              <option key={x}>{x}</option>
-            ),
-          )}
-        </select>
-        <button className="btn secondary">
-          {fa ? `مقایسه (${saved.length})` : `Compare (${saved.length})`}
-        </button>
-      </div>
-      <div className="program-list">
-        {shown.map((p) => (
-          <article className="program" key={p.id}>
-            <div>
-              <small>
-                {p.id} · {p.country} · {p.discipline}
-              </small>
-              <h3>{p.name}</h3>
-              <p>
-                {p.university} · €{p.tuition.toLocaleString()}{" "}
-                {fa ? "شهریهٔ نمونه" : "illustrative tuition"}
-              </p>
-              <div className="actions">
-                <span
-                  className={`status ${p.status !== "Eligible" ? "warn" : ""}`}
-                >
-                  {localTerm(p.status, fa)}
-                </span>
-                <span className="status">
-                  {fa
-                    ? `وضعیت بورسیه: ${localTerm(p.funding, fa)}`
-                    : `${p.funding} funding`}
-                </span>
-              </div>
-            </div>
-            <div>
-              <button className="btn ghost" onClick={() => setEvidence(p)}>
-                {fa ? "شواهد" : "Evidence"}
-              </button>
-              <button
-                className="btn secondary"
-                onClick={() =>
-                  setSaved((s) =>
-                    s.includes(p.id)
-                      ? s.filter((x) => x !== p.id)
-                      : [...s, p.id],
-                  )
-                }
-              >
-                {saved.includes(p.id)
-                  ? fa
-                    ? "ذخیره شد"
-                    : "Saved"
-                  : fa
-                    ? "ذخیره"
-                    : "Save"}
-              </button>
-            </div>
-          </article>
-        ))}
-      </div>
-      {evidence && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={fa ? "شواهد توصیه" : "Recommendation evidence"}
-          style={{
-            position: "fixed",
-            inset: 0,
-            background: "#071b3590",
-            zIndex: 30,
-            display: "flex",
-            justifyContent: "flex-end",
-          }}
-          onClick={() => setEvidence(null)}
-        >
-          <aside
-            style={{
-              width: "min(480px,100%)",
-              background: "white",
-              padding: 28,
-              height: "100%",
-            }}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              className="btn ghost icon-btn"
-              onClick={() => setEvidence(null)}
-              aria-label={fa ? "بستن" : "Close"}
-            >
-              <CloseIcon />
-            </button>
-            <span className="status">
-              {fa ? "تحلیل نمونه" : "Demo analysis"}
-            </span>
-            <h2>{evidence.name}</h2>
-            <h3>{fa ? "چرا پیشنهاد شده؟" : "Why this recommendation?"}</h3>
-            <p>{evidence.fit.join(" · ")}</p>
-            <h3>{fa ? "چه چیزی نامطمئن است؟" : "What is uncertain?"}</h3>
-            <p>
-              {fa
-                ? "هم‌ارزی یکی از درس‌ها با پیش‌نیاز رسمی هنوز باید توسط متقاضی بررسی شود."
-                : "One course equivalency still requires applicant verification against the official requirement."}
-            </p>
-            <h3>{fa ? "منبع نمونه" : "Illustrative source"}</h3>
-            <p>
-              {fa
-                ? "صفحهٔ رسمی شرایط دوره · بررسی نمونه در ۲۲ خرداد ۱۴۰۵"
-                : "Official program requirements · Illustratively checked 12 Jun 2026"}
-            </p>
-            <button className="btn primary">
-              {fa ? "افزودن مدرک درس" : "Add course evidence"}
-            </button>
-          </aside>
-        </div>
-      )}
     </>
   );
 }

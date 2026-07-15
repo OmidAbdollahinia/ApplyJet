@@ -115,6 +115,7 @@ export function DemoShell({
   const otherTitles: Record<string, string> = fa
     ? {
         readiness: "ارزیابی آمادگی",
+        "program-detail": "جزئیات دوره",
         eligibility: "بررسی شرایط رسمی",
         portfolio: "راهبرد سبد دوره‌ها",
         supervisors: "جست‌وجوی استاد",
@@ -127,6 +128,7 @@ export function DemoShell({
       }
     : {
         readiness: "Readiness diagnosis",
+        "program-detail": "Program details",
         eligibility: "Eligibility audit",
         portfolio: "Portfolio strategy",
         supervisors: "Supervisor intelligence",

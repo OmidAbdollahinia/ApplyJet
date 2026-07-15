@@ -6,4 +6,4 @@ export const publicSlugs = [
   "guides/academic-document-checklist", "guides/statement-of-purpose", "guides/fully-funded-masters"
 ] as const;
 
-export const demoSlugs = ["overview", "profile", "readiness", "programs", "eligibility", "portfolio", "supervisors", "funding", "evidence-vault", "document-matrix", "cv-studio", "statement", "recommendations", "research-proposal", "final-audit", "applications", "offers", "reapplication"] as const;
+export const demoSlugs = ["overview", "profile", "readiness", "programs", "program-detail", "eligibility", "portfolio", "supervisors", "funding", "evidence-vault", "document-matrix", "cv-studio", "statement", "recommendations", "research-proposal", "final-audit", "applications", "offers", "reapplication"] as const;
