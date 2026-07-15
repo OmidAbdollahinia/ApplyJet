@@ -22,6 +22,7 @@ import {
   utilityIconCatalog,
 } from "./icons";
 import { PublicShell } from "./public-shell";
+import { ComponentLibraryDocumentation } from "./component-library-docs";
 
 const vision = [
   [
@@ -477,6 +478,8 @@ export function DesignSystem({ locale }: { locale: Locale }) {
                 <div className="icon-usage incorrect"><StrategyEngineIcon /><div><strong>{fa ? "نادرست" : "Incorrect"}</strong><p>{fa ? "افزودن آیکن تزئینی کنار متنی که خودش روشن است." : "Adding a decorative icon beside already-clear copy."}</p></div></div>
               </div>
             </section>
+
+            <ComponentLibraryDocumentation locale={locale} />
           </div>
         </section>
       </main>
