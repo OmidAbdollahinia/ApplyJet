@@ -1,4 +1,42 @@
 "use client";
-import { usePathname } from "next/navigation";
+
 import Link from "next/link";
-export function LocaleLink({ locale }: { locale: "en" | "fa" }) { const path = usePathname(); const next = path.replace(/^\/(en|fa)/, `/${locale}`); return <Link className="btn ghost locale" href={next} aria-label={locale === "fa" ? "نمایش فارسی" : "View in English"}>{locale === "fa" ? "فا" : "EN"}</Link>; }
+import { usePathname } from "next/navigation";
+import type { Locale } from "@/lib/i18n";
+
+export function LocaleLink({ locale }: { locale: Locale }) {
+  const path = usePathname();
+  const target = (nextLocale: Locale) =>
+    path.match(/^\/(en|fa)(\/|$)/)
+      ? path.replace(/^\/(en|fa)/, `/${nextLocale}`)
+      : `/${nextLocale}`;
+
+  return (
+    <div
+      className="locale-switcher"
+      role="group"
+      aria-label={
+        locale === "fa" ? "انتخاب زبان رابط" : "Interface language"
+      }
+    >
+      {(["en", "fa"] as const).map((item) => {
+        const current = item === locale;
+        return current ? (
+          <span className="locale-option active" aria-current="true" key={item}>
+            {item === "en" ? "EN" : "فا"}
+          </span>
+        ) : (
+          <Link
+            className="locale-option"
+            href={target(item)}
+            aria-label={item === "fa" ? "نمایش رابط فارسی" : "View interface in English"}
+            hrefLang={item}
+            key={item}
+          >
+            {item === "en" ? "EN" : "فا"}
+          </Link>
+        );
+      })}
+    </div>
+  );
+}

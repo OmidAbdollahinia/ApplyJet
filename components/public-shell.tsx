@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Brand } from "./brand";
-import { ChevronInlineEndIcon } from "./icons";
-import { LocaleLink } from "./locale-link";
+import { PublicHeader } from "./public-header";
 import { getCopy, type Locale } from "@/lib/i18n";
 
 export function PublicShell({
@@ -12,30 +11,10 @@ export function PublicShell({
   children: React.ReactNode;
 }) {
   const c = getCopy(locale);
-  const other = locale === "en" ? "fa" : "en";
   return (
     <>
       <div className="demo-strip">{c.demoLabel}</div>
-      <header className="shell nav">
-        <Brand locale={locale} />
-        <nav
-          className="navlinks"
-          aria-label={locale === "fa" ? "راهبری اصلی" : "Primary navigation"}
-        >
-          <Link href={`/${locale}/product`}>{c.nav.product}</Link>
-          <Link href={`/${locale}/how-it-works`}>{c.nav.journey}</Link>
-          <Link href={`/${locale}/funding`}>{c.nav.funding}</Link>
-          <Link href={`/${locale}/resources`}>{c.nav.resources}</Link>
-          <Link href={`/${locale}/about`}>{c.nav.about}</Link>
-        </nav>
-        <div className="actions">
-          <LocaleLink locale={other} />
-          <Link className="btn primary" href={`/${locale}/demo`}>
-            {locale === "fa" ? "شروع نسخهٔ نمایشی" : "Open demo"}
-            <ChevronInlineEndIcon size={16} />
-          </Link>
-        </div>
-      </header>
+      <PublicHeader locale={locale} />
       {children}
       <footer className="footer">
         <div className="shell footer-grid">
@@ -77,6 +56,7 @@ export function PublicShell({
                 {locale === "fa" ? "حریم خصوصی" : "Privacy"}
               </Link>
             </p>
+            <p className="footer-demo-status">{c.demoLabel}</p>
           </div>
         </div>
       </footer>
