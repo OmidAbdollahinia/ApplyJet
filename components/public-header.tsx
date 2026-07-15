@@ -97,7 +97,7 @@ export function PublicHeader({ locale }: { locale: Locale }) {
         </nav>
         <div className="public-header-actions">
           <LocaleLink locale={locale} />
-          <Link className="btn primary public-demo-cta" href={`/${locale}/demo`}>
+          <Link className="btn primary public-demo-cta" href={`/${locale}/demo`} prefetch={false}>
             {locale === "fa" ? "شروع نسخهٔ نمایشی" : "Open demo"}
             <ChevronInlineEndIcon size={16} />
           </Link>
@@ -134,7 +134,7 @@ export function PublicHeader({ locale }: { locale: Locale }) {
               );
             })}
           </nav>
-          <Link className="btn primary" href={`/${locale}/demo`} onClick={() => setOpen(false)}>
+          <Link className="btn primary" href={`/${locale}/demo`} prefetch={false} onClick={() => setOpen(false)}>
             {locale === "fa" ? "شروع نسخهٔ نمایشی" : "Open the demo"}
             <ChevronInlineEndIcon size={16} />
           </Link>

@@ -14,13 +14,9 @@
     "@fontsource/geist-mono": "^5.2.8",
     "@fontsource/geist-sans": "^5.2.5",
     "@fontsource/vazirmatn": "^5.2.8",
-    "@hookform/resolvers": "latest",
-    "framer-motion": "latest",
     "next": "latest",
     "react": "latest",
-    "react-dom": "latest",
-    "react-hook-form": "latest",
-    "zod": "latest"
+    "react-dom": "latest"
   },
   "devDependencies": {
     "@eslint/eslintrc": "latest",
@@ -34,5 +30,10 @@
     "tailwindcss": "latest",
     "typescript": "latest",
     "vitest": "latest"
+  },
+  "overrides": {
+    "next": {
+      "postcss": "8.5.19"
+    }
   }
 }

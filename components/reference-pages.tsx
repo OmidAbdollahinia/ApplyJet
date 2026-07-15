@@ -319,10 +319,10 @@ export function DesignSystem({ locale }: { locale: Locale }) {
               </div>
             </section>
 
-            <section className="foundation-section" aria-labelledby="surfaces">
+            <section className="foundation-section" aria-labelledby="foundation-surfaces">
               <header>
                 <div className="kicker">{fa ? "عمق هدفمند" : "Purposeful depth"}</div>
-                <h2 id="surfaces">{fa ? "سطوح، خط‌ها و سایه‌ها" : "Surfaces, borders, and shadows"}</h2>
+                <h2 id="foundation-surfaces">{fa ? "سطوح، خط‌ها و سایه‌ها" : "Surfaces, borders, and shadows"}</h2>
               </header>
               <div className="surface-specimens">
                 <div className="surface-specimen">

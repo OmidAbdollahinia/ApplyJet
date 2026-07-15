@@ -244,7 +244,7 @@ export function DemoShell({
   return (
     <div className={`dashboard ${collapsed ? "collapsed" : ""}`}>
       <aside className="sidebar">{navigation()}</aside>
-      <div className="main">
+      <main className="main" id="main">
         <header className="topbar">
           <div className="topbar-start">
             <button
@@ -290,7 +290,7 @@ export function DemoShell({
           </div>
           {children}
         </div>
-      </div>
+      </main>
 
       {mobileNavigation ? (
         <div className="dashboard-sheet-backdrop" onClick={closeMobileNavigation}>

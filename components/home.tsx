@@ -86,11 +86,11 @@ export function Home({ locale }: { locale: Locale }) {
               <h1>{c.hero.title}</h1>
               <p className="body-lg">{c.hero.body}</p>
               <div className="home-hero-actions">
-                <Link href={`/${locale}/demo`} className="btn primary home-primary-cta">
+                <Link href={`/${locale}/demo`} prefetch={false} className="btn primary home-primary-cta">
                   {c.hero.primary}
                   <ChevronInlineEndIcon size={16} />
                 </Link>
-                <Link href={`/${locale}/demo?onboarding=true`} className="btn secondary home-secondary-cta">
+                <Link href={`/${locale}/demo?onboarding=true`} prefetch={false} className="btn secondary home-secondary-cta">
                   {c.hero.secondary}
                 </Link>
               </div>
@@ -218,7 +218,7 @@ export function Home({ locale }: { locale: Locale }) {
                 <div><AmbiguousIcon size={20} /><span><small>{fa ? "ابهام" : "Uncertainty"}</small><strong>{fa ? "محتوای درس الگوریتم‌ها تأیید نشده" : "Algorithms content is not verified"}</strong></span></div>
                 <div><HumanReviewIcon size={20} /><span><small>{fa ? "نیاز به بررسی" : "Verification need"}</small><strong>{fa ? "شرح رسمی درس با متن دوره مقایسه شود" : "Compare the official course description"}</strong></span></div>
               </div>
-              <footer><div><small>{fa ? "اقدام بعدی" : "Next action"}</small><strong>{fa ? "شرح درس رسمی را تا ۲۶ ژوئیه اضافه کنید" : "Add the official course description by 26 July"}</strong></div><Link href={`/${locale}/demo/eligibility`} className="btn secondary">{fa ? "دیدن زنجیرهٔ شواهد" : "Inspect evidence chain"}<ChevronInlineEndIcon size={16} /></Link></footer>
+              <footer><div><small>{fa ? "اقدام بعدی" : "Next action"}</small><strong>{fa ? "شرح درس رسمی را تا ۲۶ ژوئیه اضافه کنید" : "Add the official course description by 26 July"}</strong></div><Link href={`/${locale}/demo/eligibility`} prefetch={false} className="btn secondary">{fa ? "دیدن زنجیرهٔ شواهد" : "Inspect evidence chain"}<ChevronInlineEndIcon size={16} /></Link></footer>
             </article>
           </div>
         </section>
@@ -331,7 +331,7 @@ export function Home({ locale }: { locale: Locale }) {
           <div className="shell final-cta-inner">
             <h2>{fa ? "مسیر کامل اپلای را در یک فضای کار ببینید." : "See the whole application journey in one workspace."}</h2>
             <p>{fa ? "با پروفایل نمونهٔ سارا شروع کنید و شواهد، ابهام و اقدام بعدی را در کنار هم ببینید." : "Start with Sara’s illustrative profile and inspect the evidence, uncertainty, and next action together."}</p>
-            <Link className="btn primary" href={`/${locale}/demo`}>{c.hero.primary}<ChevronInlineEndIcon size={16} /></Link>
+            <Link className="btn primary" href={`/${locale}/demo`} prefetch={false}>{c.hero.primary}<ChevronInlineEndIcon size={16} /></Link>
           </div>
         </section>
       </main>
