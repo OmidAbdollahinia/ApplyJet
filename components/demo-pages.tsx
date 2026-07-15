@@ -43,7 +43,7 @@ const faTerms: Record<string, string> = {
 const localTerm = (value: string, fa: boolean) =>
   fa ? (faTerms[value] ?? value) : value;
 
-export function Overview({ locale }: { locale: Locale }) {
+export function Overview({ locale, applicantName = "Sara" }: { locale: Locale; applicantName?: string }) {
   const fa = locale === "fa";
   const [assistantTopic, setAssistantTopic] = useState(0);
   const priorities = fa
@@ -83,7 +83,7 @@ export function Overview({ locale }: { locale: Locale }) {
       <header className="overview-page-header">
         <div>
           <span className="metadata">{fa ? "فضای کار · نمای کلی · چرخهٔ ۲۰۲۷" : "Workspace · Overview · 2027 cycle"}</span>
-          <h1>{fa ? "صبح بخیر، سارا" : "Good morning, Sara"}</h1>
+          <h1>{fa ? `صبح بخیر، ${applicantName === "Sara" ? "سارا" : applicantName}` : `Good morning, ${applicantName}`}</h1>
           <p>{fa ? "مهلت بعدی ۱۲ روز دیگر است؛ سه خروجی مشخص برنامه را در مسیر نگه می‌دارد." : "Your next deadline is in 12 days; three concrete outputs will keep the cycle on track."}</p>
         </div>
         <details className="overview-actions">
