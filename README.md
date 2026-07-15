@@ -47,3 +47,25 @@ This repository is the canonical, agent-readable memory for the venture. It exis
 **MVP:** Not selected  
 **Priority country for exploration:** Italy, without exclusivity  
 **Primary product focus:** Discovery & Strategy plus Application Assembly
+
+## Product-vision demo
+
+This repository also contains an exploratory bilingual product prototype. It is not an MVP decision or production architecture. All program, funding, eligibility, review, and assistant results are deterministic illustrative data.
+
+```bash
+npm install
+npm run dev
+```
+
+Open `http://localhost:3000/en` or `http://localhost:3000/fa`.
+
+Verification commands:
+
+```bash
+npm run lint
+npm run typecheck
+npm test
+npm run build
+```
+
+Key routes: `/en`, `/fa`, `/en/demo`, `/fa/demo`, `/en/vision`, and `/en/design-system`.

@@ -84,3 +84,14 @@ When proposing a significant change:
 - Stable context, structured documentation, and agent instructions: this repository.
 
 If sources disagree, do not silently choose one. Flag the conflict and recommend a reconciliation action.
+
+## Product-vision demo implementation
+
+- Treat the website as an exploratory product-vision artifact, not an MVP selection, production architecture, or committed roadmap.
+- Keep all interface copy complete in English and Persian; locale routes use `/en/` and `/fa/`, and Persian must render RTL.
+- Reuse CSS variables and shared components before creating page-specific patterns.
+- Mock records must retain `dataMode: "illustrative-demo"`; show the sample-data disclosure near consequential results.
+- Never introduce live university integrations, scraping, automatic submissions, legal advice, admission guarantees, or numeric admission probabilities.
+- Important recommendations must expose the applicant input, source/rule, uncertainty, verification need, and next action.
+- Visa and housing remain outside product demo workflows.
+- Run lint, typecheck, tests, and production build before handing off interface changes.

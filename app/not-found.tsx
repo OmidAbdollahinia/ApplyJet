@@ -1,0 +1,2 @@
+import Link from "next/link";
+export default function NotFound(){return <html lang="en"><body><main className="shell" style={{padding:"15vh 0"}}><span className="status warn">404</span><h1>That route is not in the application plan.</h1><p className="lead">Return to the product vision and continue from a known stage.</p><Link className="btn primary" href="/en">Return home</Link></main></body></html>}

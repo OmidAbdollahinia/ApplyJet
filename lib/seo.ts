@@ -1,0 +1,5 @@
+import type { Metadata } from "next";
+import type { Locale } from "./i18n";
+export const siteUrl="https://applyjet.example";
+export function localizedMetadata(locale:Locale,path="",title?:string,description?:string):Metadata{const localized=`/${locale}${path}`;const other=locale==="en"?"fa":"en";return {title:title??(locale==="fa"?"اپلای جت · برنامه‌ریزی هوشمند اپلای":"Apply Jet · Evidence-aware application planning"),description:description??(locale==="fa"?"برنامه‌ریزی تصمیم‌محور و قابل بررسی برای اپلای تحصیلی.":"Decision-first, evidence-aware academic application planning."),alternates:{canonical:`${siteUrl}${localized}`,languages:{[locale]:`${siteUrl}${localized}`,[other]:`${siteUrl}/${other}${path}`,"x-default":`${siteUrl}/en${path}`}},openGraph:{type:"website",url:`${siteUrl}${localized}`,siteName:"Apply Jet",locale:locale==="fa"?"fa_IR":"en_US"},twitter:{card:"summary_large_image"}}}
+export function organizationJsonLd(){return {"@context":"https://schema.org","@type":"Organization",name:"Apply Jet",url:siteUrl,description:"Evidence-aware academic application planning product-vision demo."}}
