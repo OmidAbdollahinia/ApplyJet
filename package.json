@@ -16,7 +16,6 @@
     "@fontsource/vazirmatn": "^5.2.8",
     "@hookform/resolvers": "latest",
     "framer-motion": "latest",
-    "lucide-react": "latest",
     "next": "latest",
     "react": "latest",
     "react-dom": "latest",

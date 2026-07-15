@@ -1,18 +1,17 @@
 import Link from "next/link";
 import {
-  ArrowRight,
-  BookOpenCheck,
-  BrainCircuit,
-  CalendarCheck,
-  Check,
-  Database,
-  FileCheck2,
-  SearchCheck,
-  ShieldCheck,
-  Sparkles,
-  UserRoundCheck,
-  WalletCards,
-} from "lucide-react";
+  AmbiguousIcon,
+  ApplicantProfileIcon,
+  ApplicationManagerIcon,
+  ApplicationStudioIcon,
+  ChevronInlineEndIcon,
+  EvidenceIcon,
+  FundingIcon,
+  IntelligenceLayerIcon,
+  ProvenanceIcon,
+  StrategyEngineIcon,
+  VerifiedIcon,
+} from "./icons";
 import { getCopy, type Locale } from "@/lib/i18n";
 import { PublicShell } from "./public-shell";
 
@@ -31,7 +30,7 @@ export function Home({ locale }: { locale: Locale }) {
               <div className="actions">
                 <Link href={`/${locale}/demo`} className="btn primary">
                   {c.hero.primary}
-                  <ArrowRight size={17} className="rtl-flip" />
+                  <ChevronInlineEndIcon size={16} />
                 </Link>
                 <Link
                   href={`/${locale}/demo?onboarding=true`}
@@ -95,11 +94,11 @@ export function Home({ locale }: { locale: Locale }) {
                 </div>
               </div>
               <div className="float-card fc1">
-                <Sparkles size={15} />{" "}
+                <FundingIcon size={16} />{" "}
                 {fa ? "بورسیهٔ نمونه تطبیق یافت" : "Sample funding match"}
               </div>
               <div className="float-card fc2">
-                <ShieldCheck size={15} />{" "}
+                <ProvenanceIcon size={16} />{" "}
                 {fa ? "منبع و تاریخ بررسی" : "Source & review date"}
               </div>
             </div>
@@ -152,9 +151,12 @@ export function Home({ locale }: { locale: Locale }) {
             </div>
             <div className="cards">
               {c.systems.map((x, i) => {
-                const Icon = [SearchCheck, FileCheck2, CalendarCheck, Database][
-                  i
-                ];
+                const Icon = [
+                  StrategyEngineIcon,
+                  ApplicationStudioIcon,
+                  ApplicationManagerIcon,
+                  IntelligenceLayerIcon,
+                ][i];
                 return (
                   <Link
                     href={`/${locale}/${["strategy-engine", "application-studio", "application-manager", "product"][i]}`}
@@ -221,7 +223,7 @@ export function Home({ locale }: { locale: Locale }) {
                   : "Math and programming prerequisites align with Sara’s transcript. One official course description still requires verification."}
               </p>
               <div className="evidence-row">
-                <BookOpenCheck />
+                <EvidenceIcon />
                 <div>
                   <strong>{fa ? "شواهد متقاضی" : "Applicant evidence"}</strong>
                   <br />
@@ -233,7 +235,7 @@ export function Home({ locale }: { locale: Locale }) {
                 </div>
               </div>
               <div className="evidence-row">
-                <BrainCircuit />
+                <AmbiguousIcon />
                 <div>
                   <strong>{fa ? "ابهام" : "Uncertainty"}</strong>
                   <br />
@@ -268,11 +270,11 @@ export function Home({ locale }: { locale: Locale }) {
             </div>
             <div className="cards">
               {[
-                [UserRoundCheck, fa ? "پیشینهٔ تحصیلی" : "Academic background"],
-                [WalletCards, fa ? "محدودیت مالی" : "Funding constraints"],
-                [FileCheck2, fa ? "مدارک و قواعد" : "Documents and rules"],
+                [ApplicantProfileIcon, fa ? "پیشینهٔ تحصیلی" : "Academic background"],
+                [FundingIcon, fa ? "محدودیت مالی" : "Funding constraints"],
+                [EvidenceIcon, fa ? "مدارک و قواعد" : "Documents and rules"],
                 [
-                  CalendarCheck,
+                  ApplicationManagerIcon,
                   fa ? "مهلت‌ها و وابستگی‌ها" : "Deadlines and dependencies",
                 ],
               ].map(([Icon, label]) => (
@@ -347,12 +349,12 @@ export function Home({ locale }: { locale: Locale }) {
                 fa ? "کنترل اصالت نوشته" : "Authorship and integrity controls",
               ].map((x) => (
                 <p key={x}>
-                  <Check size={16} /> {x}
+                  <VerifiedIcon size={16} /> {x}
                 </p>
               ))}
             </div>
             <div className="recommendation">
-              <ShieldCheck size={42} />
+              <ProvenanceIcon size={42} />
               <h3>
                 {fa ? "این نسخه چه کاری نمی‌کند" : "What this demo does not do"}
               </h3>
@@ -378,7 +380,7 @@ export function Home({ locale }: { locale: Locale }) {
             </p>
             <Link className="btn primary" href={`/${locale}/demo`}>
               {c.hero.primary}
-              <ArrowRight className="rtl-flip" size={17} />
+              <ChevronInlineEndIcon size={16} />
             </Link>
           </div>
         </section>

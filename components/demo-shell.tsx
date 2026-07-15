@@ -2,31 +2,34 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import {
-  Bell,
-  BriefcaseBusiness,
-  CalendarDays,
-  CircleGauge,
-  FileText,
-  FolderCheck,
-  GraduationCap,
-  Menu,
-  Search,
-  Sparkles,
-  WalletCards,
-} from "lucide-react";
 import type { Locale } from "@/lib/i18n";
 import { Brand } from "./brand";
+import {
+  ApplicantProfileIcon,
+  ApplicationManagerIcon,
+  DecisionSupportIcon,
+  DocumentMatrixIcon,
+  DocumentVaultIcon,
+  EvidenceIcon,
+  FinalAuditIcon,
+  FundingIcon,
+  IntelligenceLayerIcon,
+  MenuIcon,
+  NotificationIcon,
+  ProgramDiscoveryIcon,
+  SearchIcon,
+  StrategyEngineIcon,
+} from "./icons";
 import { LocaleLink } from "./locale-link";
 const links = [
-  ["overview", CircleGauge],
-  ["profile", GraduationCap],
-  ["programs", Search],
-  ["funding", WalletCards],
-  ["evidence-vault", FolderCheck],
-  ["applications", BriefcaseBusiness],
-  ["final-audit", FileText],
-  ["offers", CalendarDays],
+  ["overview", StrategyEngineIcon],
+  ["profile", ApplicantProfileIcon],
+  ["programs", ProgramDiscoveryIcon],
+  ["funding", FundingIcon],
+  ["evidence-vault", DocumentVaultIcon],
+  ["applications", ApplicationManagerIcon],
+  ["final-audit", FinalAuditIcon],
+  ["offers", DecisionSupportIcon],
 ] as const;
 export function DemoShell({
   locale,
@@ -98,38 +101,38 @@ export function DemoShell({
           {fa ? "مرجع محصول" : "Product reference"}
         </div>
         <Link className="side-link" href={`/${locale}/vision`}>
-          <Sparkles size={17} />
+          <IntelligenceLayerIcon size={20} />
           {fa ? "حالت چشم‌انداز" : "Founder vision"}
         </Link>
         <Link className="side-link" href={`/${locale}/design-system`}>
-          <FileText size={17} />
+          <DocumentMatrixIcon size={20} />
           {fa ? "سیستم طراحی" : "Design system"}
         </Link>
       </aside>
       <div className="main">
         <header className="topbar">
           <button
-            className="btn ghost mobile-menu"
+            className="btn ghost icon-btn mobile-menu"
             aria-label={fa ? "بازکردن منو" : "Open menu"}
           >
-            <Menu />
+            <MenuIcon />
           </button>
           <button
             className="search"
             onClick={() => setPalette(true)}
             aria-label={fa ? "بازکردن جست‌وجو" : "Open search"}
           >
-            <Search size={15} />{" "}
+            <SearchIcon size={16} />{" "}
             {fa ? "جست‌وجو یا فرمان…" : "Search or run a command…"}{" "}
             <kbd>⌘K</kbd>
           </button>
           <div className="actions">
             <span className="status">{fa ? "چرخهٔ ۲۰۲۷" : "2027 cycle"}</span>
             <button
-              className="btn ghost"
+              className="btn ghost icon-btn"
               aria-label={fa ? "اعلان‌ها" : "Notifications"}
             >
-              <Bell size={18} />
+              <NotificationIcon size={20} />
             </button>
             <LocaleLink locale={locale === "en" ? "fa" : "en"} />
           </div>
@@ -168,7 +171,7 @@ export function DemoShell({
               className="search"
               style={{ display: "flex", width: "100%" }}
             >
-              <Search size={16} />
+              <SearchIcon size={16} />
               <input
                 autoFocus
                 placeholder={fa ? "جست‌وجوی فرمان" : "Search commands"}
@@ -187,7 +190,7 @@ export function DemoShell({
                 onClick={() => go(slug)}
                 key={slug}
               >
-                <Icon size={17} />
+                <Icon size={20} />
                 {labels[i]}
               </button>
             ))}

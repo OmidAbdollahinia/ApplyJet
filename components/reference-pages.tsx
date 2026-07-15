@@ -1,16 +1,26 @@
-import {
-  AlertTriangle,
-  Bot,
-  CheckCircle2,
-  CircleDashed,
-  Database,
-  Eye,
-  FileText,
-  Scale,
-  UserRoundCheck,
-} from "lucide-react";
 import type { CSSProperties } from "react";
 import type { Locale } from "@/lib/i18n";
+import {
+  ApplicationManagerIcon,
+  ApplicationStudioIcon,
+  BrandMarkCobalt,
+  BrandMarkMonochrome,
+  BrandMarkReversed,
+  BrandMarkTile,
+  DocumentVaultIcon,
+  EligibilityIcon,
+  EvidenceIcon,
+  FutureIcon,
+  HumanReviewIcon,
+  IntelligenceLayerIcon,
+  ProvenanceIcon,
+  StrategyEngineIcon,
+  VerifiedIcon,
+  WarningIcon,
+  signatureIconCatalog,
+  statusIconCatalog,
+  utilityIconCatalog,
+} from "./icons";
 import { PublicShell } from "./public-shell";
 
 const vision = [
@@ -95,6 +105,9 @@ export function Vision({ locale }: { locale: Locale }) {
             <div className="prose-grid">
               {vision.map((v, i) => (
                 <article className="card" key={v[0]}>
+                  <div className="card-icon">
+                    {i === 0 ? <StrategyEngineIcon /> : i === 1 ? <ApplicationStudioIcon /> : i === 2 ? <ApplicationManagerIcon /> : <IntelligenceLayerIcon />}
+                  </div>
                   <span className={`status ${i === 3 ? "warn" : ""}`}>
                     {v[6]} {fa ? "ریسک" : "risk"}
                   </span>
@@ -110,10 +123,10 @@ export function Vision({ locale }: { locale: Locale }) {
                     <strong>{fa ? "خروجی:" : "Output:"}</strong> {v[3]}
                   </p>
                   <p>
-                    <Bot size={15} /> {v[4]}
+                    <IntelligenceLayerIcon size={16} /> {v[4]}
                   </p>
                   <p>
-                    <UserRoundCheck size={15} /> {v[5]}
+                    <HumanReviewIcon size={16} /> {v[5]}
                   </p>
                   <small>
                     {fa
@@ -136,21 +149,21 @@ export function Vision({ locale }: { locale: Locale }) {
             <div className="recommendation">
               {[
                 [
-                  Database,
+                  IntelligenceLayerIcon,
                   fa ? "داده‌ها و منابع برنامه‌ها" : "Program data and sources",
                 ],
                 [
-                  Bot,
+                  EvidenceIcon,
                   fa
                     ? "تحلیل و پاسخ دستیار"
                     : "Analysis and assistant responses",
                 ],
                 [
-                  UserRoundCheck,
+                  HumanReviewIcon,
                   fa ? "وضعیت بازبینی انسانی" : "Human review states",
                 ],
                 [
-                  Scale,
+                  EligibilityIcon,
                   fa
                     ? "تفسیر قواعد و خط‌مشی"
                     : "Rule and policy interpretation",
@@ -336,10 +349,10 @@ export function DesignSystem({ locale }: { locale: Locale }) {
                 <button className="btn ghost">{fa ? "اقدام آرام" : "Quiet action"}</button>
               </div>
               <div className="foundation-actions">
-                <span className="status"><CheckCircle2 size={14} />{fa ? "تأییدشده" : "Verified"}</span>
-                <span className="status warn"><AlertTriangle size={14} />{fa ? "نیازمند بررسی" : "Needs review"}</span>
-                <span className="status danger"><AlertTriangle size={14} />{fa ? "ریسک مهم" : "Material risk"}</span>
-                <span className="status future"><CircleDashed size={14} />{fa ? "آینده و اکتشافی" : "Future / exploratory"}</span>
+                <span className="status"><VerifiedIcon size={16} />{fa ? "تأییدشده" : "Verified"}</span>
+                <span className="status warn"><WarningIcon size={16} />{fa ? "نیازمند بررسی" : "Needs review"}</span>
+                <span className="status danger"><WarningIcon size={16} />{fa ? "ریسک مهم" : "Material risk"}</span>
+                <span className="status future"><FutureIcon size={16} />{fa ? "آینده و اکتشافی" : "Future / exploratory"}</span>
               </div>
               <div className="prose-grid">
                 <label className="field">
@@ -359,9 +372,9 @@ export function DesignSystem({ locale }: { locale: Locale }) {
                 </label>
               </div>
               <div className="prose-grid">
-                <div className="notice"><Eye size={18} />{fa ? "تحلیل نمونه؛ پیش از اقدام، منبع و تاریخ بازبینی را بررسی کنید." : "Illustrative analysis—check the source and review date before acting."}</div>
-                <div className="card state-card"><CircleDashed /><div><h3>{fa ? "هنوز دوره‌ای ذخیره نشده" : "No saved programs yet"}</h3><p>{fa ? "جست‌وجو را با کشور و رشته شروع کنید." : "Begin with country and discipline."}</p></div></div>
-                <div className="card state-card"><FileText /><div><h3>{fa ? "در حال بررسی شواهد" : "Reviewing evidence"}</h3><p>{fa ? "این حالت باید همراه با توضیح روشن باشد." : "This state always includes a clear explanation."}</p></div></div>
+                <div className="notice"><EvidenceIcon size={18} />{fa ? "تحلیل نمونه؛ پیش از اقدام، منبع و تاریخ بازبینی را بررسی کنید." : "Illustrative analysis—check the source and review date before acting."}</div>
+                <div className="card state-card"><FutureIcon /><div><h3>{fa ? "هنوز دوره‌ای ذخیره نشده" : "No saved programs yet"}</h3><p>{fa ? "جست‌وجو را با کشور و رشته شروع کنید." : "Begin with country and discipline."}</p></div></div>
+                <div className="card state-card"><DocumentVaultIcon /><div><h3>{fa ? "در حال بررسی شواهد" : "Reviewing evidence"}</h3><p>{fa ? "این حالت باید همراه با توضیح روشن باشد." : "This state always includes a clear explanation."}</p></div></div>
               </div>
             </section>
 
@@ -378,6 +391,90 @@ export function DesignSystem({ locale }: { locale: Locale }) {
                   <p className="metadata"><bdi>AJ-SRC-204</bdi> · بازبینی ۲۴ خرداد ۱۴۰۵</p>
                 </div>
                 <button className="btn primary">نمایش شواهد</button>
+              </div>
+            </section>
+
+            <section className="foundation-section" aria-labelledby="icon-system">
+              <header>
+                <div className="kicker">{fa ? "مسیر و شواهد" : "Route and evidence"}</div>
+                <h2 id="icon-system">{fa ? "سیستم آیکن اختصاصی" : "Bespoke icon system"}</h2>
+                <p className="lead">
+                  {fa
+                    ? "همهٔ آیکن‌ها روی شبکهٔ ۲۴×۲۴، با خط ۱٫۷۵ پیکسل، گوشه‌های گرد و رنگ currentColor ساخته شده‌اند."
+                    : "Every icon uses a 24×24 construction grid, 1.75px standard stroke, rounded geometry, and currentColor."}
+                </p>
+              </header>
+              <div className="icon-construction">
+                <div className="icon-grid-canvas" aria-label={fa ? "شبکهٔ ساخت آیکن" : "Icon construction grid"}>
+                  <StrategyEngineIcon size={96} />
+                </div>
+                <div>
+                  <h3 className="heading-3">{fa ? "الگوی حرکت کنترل‌شده" : "Controlled forward route"}</h3>
+                  <p className="body-md">
+                    {fa
+                      ? "دو نقطهٔ شواهد در مسیر، حرکت رو به جلو را به منبع و بررسی متصل می‌کنند. این موتیف فقط در مفاهیم امضادار استفاده می‌شود."
+                      : "Two evidence points anchor forward movement to sources and verification. The motif appears only in signature concepts."}
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <section className="foundation-section" aria-labelledby="brand-variants">
+              <header><h2 id="brand-variants">{fa ? "گونه‌های نشان" : "Brand mark variants"}</h2></header>
+              <div className="brand-variant-grid">
+                <div className="brand-variant"><BrandMarkMonochrome size={48} /><span>monochrome</span></div>
+                <div className="brand-variant"><BrandMarkCobalt size={48} /><span>cobalt</span></div>
+                <div className="brand-variant brand-variant-dark"><BrandMarkReversed size={48} /><span>reversed-white</span></div>
+                <div className="brand-variant brand-variant-tile"><BrandMarkTile size={48} /><span>app-tile</span></div>
+              </div>
+            </section>
+
+            <section className="foundation-section" aria-labelledby="signature-icons">
+              <header><h2 id="signature-icons">{fa ? "آیکن‌های امضادار" : "Signature icons"}</h2></header>
+              <div className="icon-catalog">
+                {signatureIconCatalog.map(({ name, Icon }) => (
+                  <div className="icon-catalog-item" key={name}><Icon size={24} /><code>{name}</code></div>
+                ))}
+              </div>
+            </section>
+
+            <section className="foundation-section" aria-labelledby="status-icons">
+              <header><h2 id="status-icons">{fa ? "آیکن‌های وضعیت" : "Status icons"}</h2></header>
+              <div className="icon-catalog">
+                {statusIconCatalog.map(({ name, Icon }) => (
+                  <div className="icon-catalog-item" key={name}><Icon size={16} /><code>{name}</code></div>
+                ))}
+              </div>
+            </section>
+
+            <section className="foundation-section" aria-labelledby="utility-icons">
+              <header><h2 id="utility-icons">{fa ? "آیکن‌های کاربردی" : "Utility icons"}</h2></header>
+              <div className="icon-catalog">
+                {utilityIconCatalog.map(({ name, Icon }) => (
+                  <div className="icon-catalog-item" key={name}><Icon size={16} /><code>{name}</code></div>
+                ))}
+              </div>
+            </section>
+
+            <section className="foundation-section" aria-labelledby="icon-tests">
+              <header><h2 id="icon-tests">{fa ? "اندازه، حالت و جهت" : "Size, state, and direction"}</h2></header>
+              <div className="icon-test-grid">
+                {[16, 20, 24, 32].map((size) => (
+                  <div className="icon-size-test" key={size}><EvidenceIcon size={size} /><code>{size}px</code></div>
+                ))}
+                <div className="icon-state-test"><VerifiedIcon /><span>{fa ? "روشن" : "Light"}</span></div>
+                <div className="icon-state-test icon-state-dark"><ProvenanceIcon /><span>{fa ? "تیره" : "Dark"}</span></div>
+                <div className="icon-state-test icon-state-selected"><StrategyEngineIcon /><span>{fa ? "انتخاب‌شده" : "Selected"}</span></div>
+                <div className="icon-state-test icon-state-disabled"><DocumentVaultIcon /><span>{fa ? "غیرفعال" : "Disabled"}</span></div>
+                <div className="icon-state-test" dir="rtl"><ProvenanceIcon /><span>RTL · neutral</span></div>
+              </div>
+            </section>
+
+            <section className="foundation-section" aria-labelledby="icon-usage">
+              <header><h2 id="icon-usage">{fa ? "کاربرد درست و نادرست" : "Correct and incorrect usage"}</h2></header>
+              <div className="icon-usage-grid">
+                <div className="icon-usage correct"><VerifiedIcon /><div><strong>{fa ? "درست" : "Correct"}</strong><p>{fa ? "آیکن وضعیت همراه با برچسب روشن." : "A state icon paired with an explicit label."}</p></div></div>
+                <div className="icon-usage incorrect"><StrategyEngineIcon /><div><strong>{fa ? "نادرست" : "Incorrect"}</strong><p>{fa ? "افزودن آیکن تزئینی کنار متنی که خودش روشن است." : "Adding a decorative icon beside already-clear copy."}</p></div></div>
               </div>
             </section>
           </div>

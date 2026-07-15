@@ -2,16 +2,13 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import {
-  ArrowRight,
-  Check,
-  ChevronDown,
-  CircleAlert,
-  Clock3,
-  FileWarning,
-  Search,
-  Sparkles,
-  X,
-} from "lucide-react";
+  ChevronInlineEndIcon,
+  CloseIcon,
+  EvidenceIcon,
+  SearchIcon,
+  VerifiedIcon,
+  WarningIcon,
+} from "./icons";
 import { applicant, programs, scholarships } from "@/data/demo";
 import type { Locale } from "@/lib/i18n";
 
@@ -181,7 +178,7 @@ export function Programs({ locale }: { locale: Locale }) {
       </div>
       <div className="filters">
         <label className="control">
-          <Search size={15} />{" "}
+          <SearchIcon size={16} />{" "}
           <input
             style={{ border: 0, outline: 0 }}
             placeholder={fa ? "جست‌وجوی دوره" : "Search programs"}
@@ -279,11 +276,11 @@ export function Programs({ locale }: { locale: Locale }) {
             onClick={(e) => e.stopPropagation()}
           >
             <button
-              className="btn ghost"
+              className="btn ghost icon-btn"
               onClick={() => setEvidence(null)}
               aria-label={fa ? "بستن" : "Close"}
             >
-              <X />
+              <CloseIcon />
             </button>
             <span className="status">
               {fa ? "تحلیل نمونه" : "Demo analysis"}
@@ -468,9 +465,9 @@ export function ModulePage({
             ).map((x, i) => (
               <div className="task" key={x}>
                 {i === 2 ? (
-                  <CircleAlert color="#d18314" />
+                  <WarningIcon className="status-icon-warning" />
                 ) : (
-                  <Check color="#0a8c6b" />
+                  <VerifiedIcon className="status-icon-verified" />
                 )}
                 <div>
                   <strong>{x}</strong>
@@ -490,7 +487,7 @@ export function ModulePage({
           </section>
           <section className="panel">
             <h2>{fa ? "اقدام پیشنهادی" : "Recommended action"}</h2>
-            <Sparkles />
+            <EvidenceIcon />
             <p>
               {fa
                 ? "ابتدا ابهام دارای بیشترین اثر را برطرف کنید؛ سپس سبد دوره‌ها را دوباره بررسی کنید."
@@ -498,7 +495,7 @@ export function ModulePage({
             </p>
             <button className="btn primary">
               {fa ? "نمایش شواهد" : "View evidence"}
-              <ArrowRight size={16} className="rtl-flip" />
+              <ChevronInlineEndIcon size={16} />
             </button>
           </section>
         </div>

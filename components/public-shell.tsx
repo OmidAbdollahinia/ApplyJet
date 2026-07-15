@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { ArrowRight, Code2, Network } from "lucide-react";
 import { Brand } from "./brand";
+import { ChevronInlineEndIcon } from "./icons";
 import { LocaleLink } from "./locale-link";
 import { getCopy, type Locale } from "@/lib/i18n";
 
@@ -32,7 +32,7 @@ export function PublicShell({
           <LocaleLink locale={other} />
           <Link className="btn primary" href={`/${locale}/demo`}>
             {locale === "fa" ? "شروع نسخهٔ نمایشی" : "Open demo"}
-            <ArrowRight size={16} className="rtl-flip" />
+            <ChevronInlineEndIcon size={16} />
           </Link>
         </div>
       </header>
@@ -76,9 +76,6 @@ export function PublicShell({
               <Link href={`/${locale}/privacy`}>
                 {locale === "fa" ? "حریم خصوصی" : "Privacy"}
               </Link>
-            </p>
-            <p>
-              <Network size={16} /> <Code2 size={16} />
             </p>
           </div>
         </div>
