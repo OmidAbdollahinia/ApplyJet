@@ -1,7 +1,12 @@
 import { cleanup, render } from "@testing-library/react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it } from "vitest";
 import type { Metadata } from "next";
 import { DataVisualizationSystem } from "@/components/data-visualization-system";
+import { FundingDetail } from "@/components/funding-experience";
+import { ApplicationStudio } from "@/components/application-studio";
+import { ProgramDetail } from "@/components/program-discovery";
+import { Onboarding } from "@/components/onboarding";
 import robots from "@/app/robots";
 import sitemap from "@/app/sitemap";
 import { generateMetadata as generateDemoMetadata } from "@/app/[locale]/demo/layout";
@@ -47,6 +52,19 @@ describe("accessibility and SEO quality gates", () => {
         expect(["col", "row"]).toContain(header.getAttribute("scope"));
       }
     }
+  });
+
+  it("leaves the single main landmark to the demo shell", () => {
+    const moduleMarkup = [
+      renderToStaticMarkup(<FundingDetail locale="en" />),
+      renderToStaticMarkup(<ApplicationStudio locale="en" module="cv-studio" />),
+      renderToStaticMarkup(<ApplicationStudio locale="en" module="statement" />),
+      renderToStaticMarkup(<ApplicationStudio locale="en" module="research-proposal" />),
+      renderToStaticMarkup(<ProgramDetail locale="en" />),
+      renderToStaticMarkup(<Onboarding locale="en" />),
+    ];
+
+    for (const markup of moduleMarkup) expect(markup).not.toContain("<main");
   });
 
   it("noindexes the illustrative workspace and blocks both exact and nested demo paths", async () => {

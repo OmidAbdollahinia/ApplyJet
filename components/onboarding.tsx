@@ -351,7 +351,7 @@ export function Onboarding({ locale }: { locale: Locale }) {
   ];
 
   return (
-    <main className="onboarding-system" data-data-mode={dataMode} data-hydrated={hydrated}>
+    <section className="onboarding-system" data-data-mode={dataMode} data-hydrated={hydrated}>
       <header className="onboarding-progress-header">
         <div><span className="metadata">{fa ? "راه‌اندازی محلی برنامه" : "Local plan setup"}</span><strong>{fa ? `گام ${localNumber(step + 1, true)} از ${localNumber(onboardingSteps.length, true)}` : `Step ${step + 1} of ${onboardingSteps.length}`}</strong><h1>{fa ? current.fa : current.en}</h1></div>
         <ol aria-label={fa ? "پیشرفت راه‌اندازی" : "Onboarding progress"}>{onboardingSteps.map((item, index) => <li className={index < step ? "complete" : index === step ? "current" : ""} aria-current={index === step ? "step" : undefined} key={item.key}><i>{index < step ? <VerifiedIcon size={13} /> : localNumber(index + 1, fa)}</i><span>{fa ? item.fa : item.en}</span></li>)}</ol>
@@ -431,6 +431,6 @@ export function Onboarding({ locale }: { locale: Locale }) {
         </aside>
       </div>
       {restartDialog}
-    </main>
+    </section>
   );
 }

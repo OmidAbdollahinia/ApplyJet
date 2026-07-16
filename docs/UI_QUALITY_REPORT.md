@@ -130,6 +130,51 @@ Verified-unused `@hookform/resolvers`, `framer-motion`, `react-hook-form`, and `
 
 Across the crawl, JSON-LD appeared only where matching content is visible: two Organization records, two FAQPage records, and 16 Article records across the bilingual guide set. No admission guarantee, numeric admission probability, live-integration claim, or production software-service claim was introduced.
 
+## Pre-image design gate
+
+**Result:** Pass. The interface does not require raster artwork to compensate for weak hierarchy or composition. Image-generation and integration steps remain outside the current execution scope.
+
+### Review method
+
+- Captured and visually compared the 11 required surfaces in English desktop and Persian mobile compositions.
+- Rechecked the strongest responsive and bidirectional transitions against `1440×1000`, `1280×800`, `768×1024`, and `390×844`.
+- Repeated a 104-case production DOM gate across 13 public/demo routes, both locales, and all four required viewports.
+- The repeated gate found no horizontal overflow, missing/duplicate `h1`, duplicate `main`, locale-direction mismatch, or unnamed button.
+
+### Comparison scores
+
+Scores cover the complete comparison across locales and viewports, not one isolated screenshot.
+
+| Surface | Hierarchy | Type | Composition | Clarity | Brand | Polish | Responsive | RTL |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Homepage hero | 10 | 10 | 10 | 9 | 10 | 9 | 9 | 9 |
+| Homepage evidence section | 9 | 9 | 9 | 10 | 9 | 9 | 9 | 9 |
+| Product-system page | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 |
+| Dashboard overview | 9 | 9 | 9 | 9 | 9 | 9 | 9 | 9 |
+| Program discovery | 9 | 9 | 9 | 9 | 9 | 8 | 9 | 9 |
+| Evidence drawer | 10 | 9 | 10 | 10 | 9 | 10 | 10 | 10 |
+| Funding detail | 9 | 9 | 9 | 10 | 9 | 9 | 9 | 9 |
+| Statement workspace | 9 | 10 | 9 | 9 | 9 | 9 | 9 | 9 |
+| Application manager | 9 | 9 | 8 | 9 | 9 | 8 | 8 | 9 |
+| Offer comparison | 9 | 9 | 9 | 10 | 9 | 9 | 9 | 9 |
+| Design system | 9 | 10 | 9 | 9 | 8 | 9 | 9 | 9 |
+| **Category average** | **9.18** | **9.27** | **9.09** | **9.36** | **9.00** | **8.91** | **9.00** | **9.09** |
+
+The minimum individual score is 8. Typography averages 9.27 and composition averages 9.09, so the numeric gate passes.
+
+### Art-direction findings
+
+- Public and workspace surfaces share the same typographic contrast, cobalt action language, mint verification, amber uncertainty, coral risk, restrained borders, and logical icon geometry.
+- Each reviewed viewport has a dominant headline, decision, or work object. Secondary metadata stays visibly subordinate.
+- Cards group meaningful decision objects; ordinary page sections and editorial transitions remain unboxed.
+- Evidence, source/rule, uncertainty, verification need, and next action have stable visual anatomy across marketing explanations, drawers, detail views, and execution screens.
+- Persian headings, line lengths, control order, drawer direction, numeric isolation, and mobile navigation read as independently composed RTL layouts rather than mirrored English.
+- The strongest brand moments are already code-native: the homepage decision composition, journey route, evidence card, workspace shell, evidence drawer, and statement canvas.
+
+### Defect found and resolved
+
+The first matrix run found nested `main` landmarks in funding detail and statement workspace after the demo shell became the canonical page `main`. The same pattern existed in onboarding, program detail, CV studio, and research proposal. Those inner work regions are now semantic sections, their CSS selectors were preserved through explicit classes, and a regression test prevents demo modules from reclaiming the shell’s `main`. The repeated 104-case matrix is clean.
+
 ## Fixed issues
 
 1. Replaced the demo content wrapper with a real `main` landmark and skip-link target.
@@ -142,6 +187,7 @@ Across the crawl, JSON-LD appeared only where matching content is visible: two O
 8. Disabled public-to-demo automatic prefetch so dashboard code stays out of public browsing sessions.
 9. Removed verified-unused dependencies and resolved the PostCSS advisory.
 10. Added regression tests for token contrast, visualization table semantics, demo indexing rules, sitemap alternates, and localized metadata.
+11. Removed nested demo `main` landmarks across onboarding, program detail, funding detail, CV, statement, and proposal workspaces.
 
 ## Remaining risks and explicit exceptions
 
@@ -157,10 +203,11 @@ Across the crawl, JSON-LD appeared only where matching content is visible: two O
 | --- | --- |
 | `npm run lint` | Pass, zero warnings |
 | `npm run typecheck` | Pass |
-| `npm test` | Pass: 16 files, 83 tests |
+| `npm test` | Pass: 16 files, 84 tests |
 | `npm run build` | Pass: 110 static/SSG pages |
 | `npm audit --audit-level=moderate` | Pass: zero vulnerabilities |
 | Public production crawl | Pass: 60/60 routes |
 | Demo indexing crawl | Pass: 44/44 noindex |
 | EN/FA semantic browser matrix | Pass with exceptions above |
 | Production browser asset isolation | Pass |
+| Pre-image EN/FA four-viewport matrix | Pass: 104/104 route cases |

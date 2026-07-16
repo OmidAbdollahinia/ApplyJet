@@ -1059,7 +1059,7 @@ export function ProgramDetail({ locale }: { locale: Locale }) {
       <label className="program-detail-section-switcher"><span>{fa ? "بخش" : "Section"}</span><select value={activeTab} onChange={(event) => setActiveTab(event.target.value as (typeof detailTabs)[number])}>{detailTabs.map((tab) => <option value={tab} key={tab}>{fa ? detailTabFa[tab] : tab}</option>)}</select></label>
 
       <div className="program-detail-layout">
-        <main className="program-detail-content">
+        <section className="program-detail-content">
           {activeTab === "Overview" || activeTab === "Eligibility" ? (
             <>
               <section className="program-detail-intro">
@@ -1078,7 +1078,7 @@ export function ProgramDetail({ locale }: { locale: Locale }) {
               <div><ProvenanceIcon size={18} /><span><strong>{fa ? "منبع نمونه" : "Illustrative source"}</strong><small>{localReviewed(program, fa)}</small></span></div>
             </section>
           )}
-        </main>
+        </section>
         <details className="program-summary-rail desktop-summary" open>
           <summary>{fa ? "خلاصهٔ تصمیم" : "Decision summary"}</summary>
           {summary}

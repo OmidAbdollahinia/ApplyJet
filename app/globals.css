@@ -7821,7 +7821,7 @@ html[dir="rtl"] .funding-card-actions a svg {
   margin-top: var(--space-6);
 }
 
-.funding-detail-layout > main {
+.funding-detail-layout > .funding-detail-primary {
   display: grid;
   min-width: 0;
   gap: var(--space-6);
@@ -9198,7 +9198,7 @@ html[dir="rtl"] .narrative-architecture details[open] summary svg {
 }
 
 .proposal-layout > nav,
-.proposal-layout > main,
+.proposal-layout > .proposal-document,
 .proposal-layout > aside {
   overflow: hidden;
   border: 1px solid var(--line);
@@ -9235,7 +9235,7 @@ html[dir="rtl"] .narrative-architecture details[open] summary svg {
   color: var(--cobalt-700);
 }
 
-.proposal-layout > main > header {
+.proposal-layout > .proposal-document > header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -9244,23 +9244,23 @@ html[dir="rtl"] .narrative-architecture details[open] summary svg {
   border-bottom: 1px solid var(--line);
 }
 
-.proposal-layout > main h2 {
+.proposal-layout > .proposal-document h2 {
   margin-inline-end: auto;
   font-size: 18px;
 }
 
-.proposal-layout > main > article {
+.proposal-layout > .proposal-document > article {
   padding: var(--space-8);
 }
 
-.proposal-layout > main h3 {
+.proposal-layout > .proposal-document h3 {
   max-width: 26ch;
   font-family: Georgia, serif;
   font-size: 27px;
   line-height: 1.25;
 }
 
-.proposal-layout > main article > p {
+.proposal-layout > .proposal-document article > p {
   margin-top: var(--space-5);
   color: var(--ink-700);
   font-family: Georgia, serif;
@@ -9295,13 +9295,13 @@ html[dir="rtl"] .narrative-architecture details[open] summary svg {
   font-size: 9px;
 }
 
-.proposal-layout main article > section {
+.proposal-layout .proposal-document article > section {
   margin-top: var(--space-6);
   padding-top: var(--space-5);
   border-top: 1px solid var(--line);
 }
 
-.proposal-layout main article > section p {
+.proposal-layout .proposal-document article > section p {
   color: var(--ink-500);
   font-size: 10px;
   line-height: 1.6;
@@ -12937,20 +12937,20 @@ html[dir="rtl"] .communications-layout > nav button[aria-pressed="true"] {
     flex-direction: column-reverse;
   }
 
-  .proposal-layout > main > header {
+  .proposal-layout > .proposal-document > header {
     align-items: flex-start;
     flex-direction: column;
   }
 
-  .proposal-layout > main h2 {
+  .proposal-layout > .proposal-document h2 {
     margin-inline-end: 0;
   }
 
-  .proposal-layout > main > article {
+  .proposal-layout > .proposal-document > article {
     padding: var(--space-5);
   }
 
-  .proposal-layout > main h3 {
+  .proposal-layout > .proposal-document h3 {
     font-size: 23px;
   }
 
