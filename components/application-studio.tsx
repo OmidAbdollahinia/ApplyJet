@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   useCallback,
   useEffect,
@@ -166,6 +167,7 @@ function StudioFrame({
   children: React.ReactNode;
 }) {
   const fa = locale === "fa";
+  const router = useRouter();
   const copy = moduleCopy[module];
   const programSpecific = !["evidence-vault", "document-matrix"].includes(module);
   return (
@@ -194,7 +196,7 @@ function StudioFrame({
       </nav>
       <label className="studio-section-switcher">
         <span>{fa ? "بخش استودیو" : "Studio section"}</span>
-        <select value={module} onChange={(event) => window.location.assign(`/${locale}/demo/${event.target.value}`)}>
+        <select value={module} onChange={(event) => router.push(`/${locale}/demo/${event.target.value}`)}>
           {studioNav.map(([slug, en, persian]) => <option value={slug} key={slug}>{fa ? persian : en}</option>)}
         </select>
       </label>

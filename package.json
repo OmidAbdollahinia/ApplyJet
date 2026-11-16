@@ -5,8 +5,17 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "db:up": "docker compose up -d postgres",
+    "db:migrate": "node db/migrate.mjs",
+    "data:ingest:ror": "node scripts/data/ingest-ror.mjs",
+    "data:ingest:mur": "node scripts/data/ingest-mur.mjs",
+    "data:ingest:deqar": "node scripts/data/ingest-deqar.mjs",
+    "data:reconcile:italy": "node scripts/data/reconcile-italy-identifiers.mjs",
+    "data:validate:ror": "node scripts/data/validate-ror-sample.mjs",
+    "data:report": "node scripts/data/report.mjs",
     "start": "next start",
     "lint": "eslint . --max-warnings=0",
+    "source:inspect": "node scripts/inspect-source.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
@@ -14,9 +23,12 @@
     "@fontsource/geist-mono": "^5.2.8",
     "@fontsource/geist-sans": "^5.2.5",
     "@fontsource/vazirmatn": "^5.2.8",
-    "next": "latest",
+    "csv-parse": "^7.0.2",
+    "next": "16.3.4",
+    "postgres": "^3.4.9",
     "react": "latest",
-    "react-dom": "latest"
+    "react-dom": "latest",
+    "stream-json": "^3.6.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "latest",
@@ -25,15 +37,13 @@
     "@types/react": "latest",
     "@types/react-dom": "latest",
     "eslint": "latest",
-    "eslint-config-next": "latest",
+    "eslint-config-next": "16.3.4",
     "jsdom": "latest",
     "tailwindcss": "latest",
     "typescript": "latest",
     "vitest": "latest"
   },
   "overrides": {
-    "next": {
-      "postcss": "8.5.19"
-    }
+    "nanoid": "3.3.18"
   }
 }

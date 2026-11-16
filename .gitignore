@@ -13,3 +13,6 @@ __pycache__/
 .venv/
 dist/
 build/
+var/raw/
+var/resumes/
+var/exports/

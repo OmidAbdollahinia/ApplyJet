@@ -346,11 +346,13 @@ export function ProgramDiscovery({ locale }: { locale: Locale }) {
   const [saved, setSaved] = useState<string[]>([]);
   const [compared, setCompared] = useState<string[]>([]);
   const [evidence, setEvidence] = useState<Program | null>(null);
+  const [evidenceClosing, setEvidenceClosing] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [comparisonOpen, setComparisonOpen] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const [hydrated, setHydrated] = useState(false);
   const refreshTimer = useRef<number | undefined>(undefined);
+  const evidenceCloseTimer = useRef<number | undefined>(undefined);
   const filterRailRef = useRef<HTMLElement>(null);
   const evidenceDrawerRef = useRef<HTMLElement>(null);
   const comparisonRef = useRef<HTMLElement>(null);
@@ -363,8 +365,19 @@ export function ProgramDiscovery({ locale }: { locale: Locale }) {
     window.requestAnimationFrame(() => lastFilterTriggerRef.current?.focus());
   }, []);
   const closeEvidence = useCallback(() => {
-    setEvidence(null);
-    window.requestAnimationFrame(() => lastEvidenceTriggerRef.current?.focus());
+    if (evidenceCloseTimer.current) return;
+    const finish = () => {
+      setEvidence(null);
+      setEvidenceClosing(false);
+      evidenceCloseTimer.current = undefined;
+      window.requestAnimationFrame(() => lastEvidenceTriggerRef.current?.focus());
+    };
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      finish();
+      return;
+    }
+    setEvidenceClosing(true);
+    evidenceCloseTimer.current = window.setTimeout(finish, 240);
   }, []);
   const closeComparison = useCallback(() => {
     setComparisonOpen(false);
@@ -440,6 +453,7 @@ export function ProgramDiscovery({ locale }: { locale: Locale }) {
   useEffect(
     () => () => {
       if (refreshTimer.current) window.clearTimeout(refreshTimer.current);
+      if (evidenceCloseTimer.current) window.clearTimeout(evidenceCloseTimer.current);
     },
     [],
   );
@@ -573,6 +587,9 @@ export function ProgramDiscovery({ locale }: { locale: Locale }) {
     });
 
   const openEvidence = (program: Program, trigger: HTMLButtonElement) => {
+    if (evidenceCloseTimer.current) window.clearTimeout(evidenceCloseTimer.current);
+    evidenceCloseTimer.current = undefined;
+    setEvidenceClosing(false);
     lastEvidenceTriggerRef.current = trigger;
     setEvidence(program);
   };
@@ -888,7 +905,7 @@ export function ProgramDiscovery({ locale }: { locale: Locale }) {
       {filtersOpen ? <button className="program-filter-backdrop" type="button" aria-label={fa ? "بستن فیلترها" : "Close filters"} onClick={closeFilters} /> : null}
 
       {evidence ? (
-        <div className="evidence-drawer-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) closeEvidence(); }}>
+        <div className={`evidence-drawer-backdrop ${evidenceClosing ? "closing" : ""}`} role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) closeEvidence(); }}>
           <aside className="evidence-drawer" role="dialog" aria-modal="true" aria-labelledby="evidence-drawer-title" ref={evidenceDrawerRef}>
             <header>
               <div><StatusPill program={evidence} fa={fa} /><span>{evidence.university}</span><h2 id="evidence-drawer-title">{evidence.name}</h2></div>

@@ -1283,7 +1283,7 @@ html[dir="rtl"] .home-hero {
   background: var(--cobalt-600);
   transform: scaleX(0);
   transform-origin: left center;
-  transition: transform 900ms var(--ease-enter);
+  transition: transform var(--duration-narrative) var(--ease-enter);
 }
 
 html[dir="rtl"] .journey-route-line {
@@ -10652,7 +10652,7 @@ html[dir="rtl"] .communications-layout > nav button[aria-pressed="true"] {
 }
 
 .offer-ranking.reordering li {
-  animation: offer-reorder 650ms var(--ease-enter);
+  animation: offer-reorder var(--duration-standard) var(--ease-enter);
 }
 
 @keyframes offer-reorder {
@@ -18242,5 +18242,206 @@ html[dir="rtl"] :is(code, kbd, samp, [data-source-id], .bidi-ltr) {
   .not-found-page {
     align-content: start;
     padding-block-start: 18vh;
+  }
+}
+
+/* Final motion QA: restrained, state-explanatory, and fully reducible. */
+@keyframes rise-in {
+  from { transform: translateY(18px); }
+  to { transform: translateY(0); }
+}
+
+@keyframes hero-copy-enter {
+  from { transform: translateY(12px); }
+  to { transform: translateY(0); }
+}
+
+@keyframes state-content-enter {
+  from { opacity: 0.92; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes dashboard-panel-enter {
+  from { opacity: 0.94; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes overlay-enter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes overlay-exit {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes dialog-enter {
+  from { opacity: 0.96; transform: translateY(12px) scale(0.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes drawer-enter {
+  from { transform: translateX(28px); }
+  to { transform: translateX(0); }
+}
+
+@keyframes drawer-enter-rtl {
+  from { transform: translateX(-28px); }
+  to { transform: translateX(0); }
+}
+
+@keyframes drawer-exit {
+  from { transform: translateX(0); }
+  to { transform: translateX(28px); }
+}
+
+@keyframes drawer-exit-rtl {
+  from { transform: translateX(0); }
+  to { transform: translateX(-28px); }
+}
+
+@keyframes compare-tray-enter {
+  from { opacity: 0.96; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes save-confirm {
+  0% { transform: scale(0.98); }
+  60% { transform: scale(1.02); }
+  100% { transform: scale(1); }
+}
+
+@keyframes progress-confirm {
+  from { box-shadow: 0 0 0 0 var(--cobalt-100); }
+  to { box-shadow: 0 0 0 4px var(--cobalt-100); }
+}
+
+.home-hero-copy {
+  animation: hero-copy-enter 440ms var(--ease-enter) both;
+}
+
+.journey-preview,
+.system-focus {
+  animation: state-content-enter var(--duration-standard) var(--ease-enter) both;
+}
+
+.motion-reveal-ready {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.motion-reveal-ready.motion-revealed {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity var(--duration-narrative) var(--ease-enter),
+    transform var(--duration-narrative) var(--ease-enter);
+}
+
+.content > :not(.notice) {
+  animation: dashboard-panel-enter var(--duration-standard) var(--ease-enter) both;
+}
+
+.command-backdrop,
+.dashboard-sheet-backdrop,
+.evidence-drawer-backdrop,
+.program-compare-backdrop,
+.studio-dialog-backdrop,
+.statement-drawer-backdrop,
+.ui-overlay {
+  animation: overlay-enter var(--duration-standard) var(--ease-standard) both;
+}
+
+.command-dialog,
+.program-compare-dialog,
+.studio-confirm-dialog,
+.ui-dialog {
+  animation: dialog-enter 280ms var(--ease-enter) both;
+}
+
+.evidence-drawer,
+.ui-drawer,
+.dashboard-mobile-sheet {
+  animation: drawer-enter var(--duration-panel) var(--ease-enter) both;
+}
+
+html[dir="rtl"] :is(.evidence-drawer, .ui-drawer, .dashboard-mobile-sheet) {
+  animation-name: drawer-enter-rtl;
+}
+
+.evidence-drawer-backdrop.closing {
+  pointer-events: none;
+  animation: overlay-exit var(--duration-standard) var(--ease-exit) both;
+}
+
+.evidence-drawer-backdrop.closing .evidence-drawer {
+  animation: drawer-exit var(--duration-standard) var(--ease-exit) both;
+}
+
+html[dir="rtl"] .evidence-drawer-backdrop.closing .evidence-drawer {
+  animation-name: drawer-exit-rtl;
+}
+
+.program-compare-tray {
+  animation: compare-tray-enter var(--duration-standard) var(--ease-enter) both;
+}
+
+.program-save-action.saved {
+  animation: save-confirm var(--duration-standard) var(--ease-enter) both;
+}
+
+.onboarding-progress-header li.current i {
+  animation: progress-confirm var(--duration-standard) var(--ease-enter) both;
+}
+
+.ui-linear-progress > span i {
+  transition: inline-size var(--duration-standard) var(--ease-standard);
+}
+
+.audit-readiness.complete,
+.audit-completion {
+  animation: audit-settle var(--duration-narrative) var(--ease-enter) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-reveal-ready,
+  .motion-reveal-ready.motion-revealed {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .home-hero-copy,
+  .hero-product,
+  .journey-preview,
+  .system-focus,
+  .content > :not(.notice),
+  .command-backdrop,
+  .dashboard-sheet-backdrop,
+  .evidence-drawer-backdrop,
+  .program-compare-backdrop,
+  .studio-dialog-backdrop,
+  .statement-drawer-backdrop,
+  .ui-overlay,
+  .command-dialog,
+  .program-compare-dialog,
+  .studio-confirm-dialog,
+  .ui-dialog,
+  .evidence-drawer,
+  .ui-drawer,
+  .dashboard-mobile-sheet,
+  .program-compare-tray,
+  .program-save-action.saved,
+  .onboarding-progress-header li.current i,
+  .audit-readiness.complete,
+  .audit-completion {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .motion-reveal-ready.motion-revealed,
+  .ui-linear-progress > span i,
+  .journey-route-line {
+    transition: none !important;
   }
 }

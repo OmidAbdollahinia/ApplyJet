@@ -48,12 +48,14 @@ This repository is the canonical, agent-readable memory for the venture. It exis
 **Priority country for exploration:** Italy, without exclusivity  
 **Primary product focus:** Discovery & Strategy plus Application Assembly
 
-## Product-vision demo
+## Product-vision build
 
-This repository also contains an exploratory bilingual product prototype. It is not an MVP decision or production architecture. All program, funding, eligibility, review, and assistant results are deterministic illustrative data.
+This repository also contains an exploratory bilingual product prototype. It is not an MVP decision or a production deployment. The catalog now reads real open-source institution and Italian program records from local PostgreSQL; funding, workflow, review, and assistant surfaces remain deterministic illustrative data and stay labeled at the point of use.
 
 ```bash
 npm install
+npm run db:up
+npm run db:migrate
 npm run dev
 ```
 
@@ -68,4 +70,6 @@ npm test
 npm run build
 ```
 
-Key routes: `/en`, `/fa`, `/en/demo`, `/fa/demo`, `/en/vision`, and `/en/design-system`.
+Key routes: `/en`, `/fa`, `/en/demo`, `/fa/demo`, `/en/vision`, `/en/design-system`, `/en/catalog`, `/en/profile`, `/en/estimator`, `/en/account`, and `/en/history`.
+
+The catalog and estimator remain noindexed while they are tested. Catalog records declare `source-backed-catalog`, confirmed applicant records declare `user-provided`, and the original fixtures retain `illustrative-demo` for isolated tests and demo workflows. See [`docs/CATALOG_ESTIMATOR.md`](docs/CATALOG_ESTIMATOR.md) for APIs, persistence, scoring behavior, acquisition safeguards, and deployment boundaries. Current source coverage and blocked acquisitions are recorded in [`docs/SOURCE_COVERAGE.md`](docs/SOURCE_COVERAGE.md).

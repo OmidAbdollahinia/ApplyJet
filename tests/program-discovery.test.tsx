@@ -1,4 +1,5 @@
 import { renderToStaticMarkup } from "react-dom/server";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { ProgramDetail, ProgramDiscovery } from "@/components/program-discovery";
 import { programs, type ProgramStatus } from "@/data/demo";
@@ -44,5 +45,32 @@ describe("program discovery experience", () => {
     expect(occurrences(markup, 'role="columnheader"')).toBe(7);
     expect(occurrences(markup, "eligibility-matrix-row")).toBe(4);
     expect(markup).toContain("Not admission probability");
+  });
+
+  it("keeps the evidence dialog accessible through its restrained exit motion", async () => {
+    const stored = new Map<string, string>();
+    Object.defineProperty(window, "localStorage", {
+      configurable: true,
+      value: {
+        getItem: (key: string) => stored.get(key) ?? null,
+        setItem: (key: string, value: string) => stored.set(key, value),
+        removeItem: (key: string) => stored.delete(key),
+      },
+    });
+    Object.defineProperty(window, "matchMedia", {
+      configurable: true,
+      value: () => ({ matches: false }),
+    });
+    render(<ProgramDiscovery locale="en" />);
+
+    fireEvent.click(screen.getAllByRole("button", { name: /^Evidence confidence:/ })[0]);
+    const dialog = screen.getByRole("dialog", { name: /Data Science & Engineering/ });
+    fireEvent.click(screen.getByRole("button", { name: "Close evidence" }));
+
+    expect(dialog.closest(".evidence-drawer-backdrop")?.classList.contains("closing")).toBe(true);
+    await waitFor(
+      () => expect(screen.queryByRole("dialog", { name: /Data Science & Engineering/ })).toBeNull(),
+      { timeout: 800 },
+    );
   });
 });

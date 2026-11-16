@@ -71,3 +71,6 @@ Founder vision mode
 
 This GitHub implementation is the canonical code and agent-readable product reference. It does not replace Miro as the visual brainstorming front door or Notion as the sprint/backlog system. Any product decision discovered through the prototype should be proposed in Notion and recorded in `decisions/` only after founder acceptance.
 
+## 2026-08-31 founder-directed data-platform implementation
+
+Omid first accepted the reversible slice in `decisions/D004-catalog-estimator-technical-slice.md`, then explicitly authorized the durable implementation in `decisions/D005-durable-data-platform.md`. PostgreSQL is now active locally; ROR, MUR, and DEQAR records are imported with immutable provenance; catalog search is source-backed; and account profiles, estimate snapshots, corrections, and outcomes persist in PostgreSQL. The build remains an exploratory product-vision artifact rather than an MVP choice or production rollout. Hosted identity, object storage, malware-scanned file retention, calibrated admission probabilities, and automated university integrations remain outside the current commitment.

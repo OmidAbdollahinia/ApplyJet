@@ -88,7 +88,7 @@ export function JourneyExplorer({ locale }: { locale: Locale }) {
           );
         })}
       </div>
-      <div className="journey-preview" aria-live="polite">
+      <div className="journey-preview" aria-live="polite" key={title}>
         <div className="journey-preview-visual">
           <span className="journey-preview-icon"><ActiveIcon size={28} /></span>
           <span className="journey-signal"><i />{state}</span>
@@ -162,7 +162,7 @@ export function SystemsArchitecture({ locale }: { locale: Locale }) {
           );
         })}
       </div>
-      <div className="system-focus" aria-live="polite">
+      <div className="system-focus" aria-live="polite" key={items[active][0]}>
         <div className="system-focus-map" aria-hidden="true">
           <span className="system-orbit orbit-one" />
           <span className="system-orbit orbit-two" />

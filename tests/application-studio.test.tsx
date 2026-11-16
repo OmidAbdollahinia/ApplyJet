@@ -138,6 +138,24 @@ describe("application studio experience", () => {
     expect(markup).toContain("This is not an admission score");
   });
 
+  it("announces final audit completion while preserving the finding record", () => {
+    const { container } = render(
+      <ApplicationStudio locale="en" module="final-audit" />,
+    );
+
+    for (const action of screen.getAllByRole("button", { name: "Mark resolved" })) {
+      fireEvent.click(action);
+    }
+
+    expect(container.querySelector(".audit-readiness.complete")?.textContent).toContain(
+      "final control remains with Sara",
+    );
+    expect(container.querySelector(".audit-completion")?.textContent).toContain(
+      "Illustrative audit complete",
+    );
+    expect(container.querySelectorAll(".audit-finding-title")).toHaveLength(5);
+  });
+
   it("renders complete Persian navigation and key safety language", () => {
     for (const studioModule of modules) {
       const markup = renderToStaticMarkup(

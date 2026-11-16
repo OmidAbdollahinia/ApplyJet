@@ -31,6 +31,7 @@ export function PublicHeader({ locale }: { locale: Locale }) {
   const sheetRef = useRef<HTMLDivElement>(null);
   const links = [
     ["product", c.nav.product],
+    ["catalog", locale === "fa" ? "فهرست دانشگاه‌ها" : "Catalog"],
     ["how-it-works", c.nav.journey],
     ["funding", c.nav.funding],
     ["resources", c.nav.resources],
@@ -97,6 +98,9 @@ export function PublicHeader({ locale }: { locale: Locale }) {
         </nav>
         <div className="public-header-actions">
           <LocaleLink locale={locale} />
+          <Link className="btn ghost public-account-link" href={`/${locale}/account`}>
+            {locale === "fa" ? "حساب" : "Account"}
+          </Link>
           <Link className="btn primary public-demo-cta" href={`/${locale}/demo`} prefetch={false}>
             {locale === "fa" ? "شروع نسخهٔ نمایشی" : "Open demo"}
             <ChevronInlineEndIcon size={16} />
@@ -134,6 +138,7 @@ export function PublicHeader({ locale }: { locale: Locale }) {
               );
             })}
           </nav>
+          <Link className="btn ghost" href={`/${locale}/account`} onClick={() => setOpen(false)}>{locale === "fa" ? "حساب و پروفایل" : "Account & profile"}</Link>
           <Link className="btn primary" href={`/${locale}/demo`} prefetch={false} onClick={() => setOpen(false)}>
             {locale === "fa" ? "شروع نسخهٔ نمایشی" : "Open the demo"}
             <ChevronInlineEndIcon size={16} />

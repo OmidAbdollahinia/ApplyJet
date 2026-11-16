@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: apply-jet-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: apply_jet
+      POSTGRES_USER: apply_jet
+      POSTGRES_PASSWORD: apply_jet_dev
+    ports:
+      - "127.0.0.1:54329:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U apply_jet -d apply_jet"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - apply_jet_postgres_data:/var/lib/postgresql/data
+
+volumes:
+  apply_jet_postgres_data:

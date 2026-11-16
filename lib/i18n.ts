@@ -7,7 +7,7 @@ export const direction = (locale: Locale) => (locale === "fa" ? "rtl" : "ltr");
 const copy = {
   en: {
     brand: "Apply Jet",
-    demoLabel: "Product-vision demo · Illustrative data",
+    demoLabel: "Product-vision build · Source-backed catalog + illustrative workflows",
     nav: { product: "Product", journey: "How it works", funding: "Funding", resources: "Resources", about: "About" },
     hero: { eyebrow: "Academic applications, made navigable", title: "Make every application decision with evidence in view.", body: "Apply Jet turns your profile into a verified strategy and an organized path from discovery to decision—using AI for scale and people for consequential judgment.", primary: "Explore the demo", secondary: "Build my application plan" },
     journey: ["Readiness", "Discovery", "Eligibility", "Funding", "Application", "Decision"],
@@ -17,7 +17,7 @@ const copy = {
   },
   fa: {
     brand: "اپلای جت",
-    demoLabel: "نسخهٔ نمایشی چشم‌انداز محصول · داده‌های نمونه",
+    demoLabel: "نسخهٔ آزمایشی محصول · فهرست منبع‌دار + جریان‌های نمونه",
     nav: { product: "محصول", journey: "نحوهٔ کار", funding: "بورسیه", resources: "راهنماها", about: "دربارهٔ ما" },
     hero: { eyebrow: "مسیر اپلای، روشن و قابل مدیریت", title: "هر تصمیم اپلای را با شواهد پیشِ رو بگیرید.", body: "اپلای جت اطلاعات شما را به یک راهبرد قابل بررسی و مسیری منظم از جست‌وجو تا تصمیم نهایی تبدیل می‌کند؛ هوش مصنوعی برای مقیاس و انسان برای قضاوت‌های مهم.", primary: "دیدن نسخهٔ نمایشی", secondary: "ساخت برنامهٔ اپلای من" },
     journey: ["آمادگی", "جست‌وجو", "شرایط پذیرش", "بورسیه", "درخواست", "تصمیم"],

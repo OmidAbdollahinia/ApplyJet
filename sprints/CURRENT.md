@@ -37,3 +37,7 @@
 ## Sprint rule
 
 Do not start “Up next” work until the current primary task has a usable output.
+
+## Founder-directed implementation exception
+
+Omid explicitly authorized the catalog and estimator plan through local completion. Its usable output is now the PostgreSQL-backed catalog and account workflow documented in `docs/CATALOG_ESTIMATOR.md`; external source blockers are documented in `docs/SOURCE_COVERAGE.md`. This exception does not select the MVP or displace the two current founder tasks above.

@@ -107,7 +107,9 @@ export function DemoShell({
   const [collapsed, setCollapsed] = useState(false);
   const mobileMenuButtonRef = useRef<HTMLButtonElement>(null);
   const mobileSheetRef = useRef<HTMLElement>(null);
-  const searchButtonRef = useRef<HTMLButtonElement>(null);
+  const desktopSearchButtonRef = useRef<HTMLButtonElement>(null);
+  const mobileSearchButtonRef = useRef<HTMLButtonElement>(null);
+  const paletteRestoreRef = useRef<HTMLButtonElement>(null);
   const paletteRef = useRef<HTMLDivElement>(null);
   const labels = fa
     ? ["نمای کلی", "پروفایل", "جست‌وجوی دوره", "بورسیه", "گنجینهٔ مدارک", "درخواست‌ها", "بازبینی نهایی", "مقایسهٔ پذیرش"]
@@ -154,7 +156,14 @@ export function DemoShell({
     const onKey = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
         event.preventDefault();
-        setPalette((value) => !value);
+        setPalette((value) => {
+          if (!value) {
+            paletteRestoreRef.current = window.innerWidth <= 900
+              ? mobileSearchButtonRef.current
+              : desktopSearchButtonRef.current;
+          }
+          return !value;
+        });
       }
     };
     window.addEventListener("keydown", onKey);
@@ -172,9 +181,14 @@ export function DemoShell({
   useDialogBehavior({
     open: palette,
     containerRef: paletteRef,
-    restoreRef: searchButtonRef,
+    restoreRef: paletteRestoreRef,
     close: closePalette,
   });
+
+  const openPalette = (trigger: HTMLButtonElement) => {
+    paletteRestoreRef.current = trigger;
+    setPalette(true);
+  };
 
   const go = (slug: string) => {
     setPalette(false);
@@ -264,7 +278,7 @@ export function DemoShell({
             </nav>
             <span className="mobile-page-title">{currentTitle}</span>
           </div>
-          <button ref={searchButtonRef} className="search desktop-command" onClick={() => setPalette(true)} aria-label={fa ? "بازکردن جست‌وجو و فرمان" : "Open search and commands"}>
+          <button ref={desktopSearchButtonRef} className="search desktop-command" onClick={(event) => openPalette(event.currentTarget)} aria-label={fa ? "بازکردن جست‌وجو و فرمان" : "Open search and commands"}>
             <CommandIcon size={16} />
             <span>{fa ? "جست‌وجو یا اجرای فرمان…" : "Search or run a command…"}</span>
             <kbd>⌘K / Ctrl K</kbd>
@@ -277,7 +291,7 @@ export function DemoShell({
           </div>
         </header>
         <div className="mobile-command-row">
-          <button className="search" onClick={() => setPalette(true)} aria-label={fa ? "بازکردن جست‌وجو و فرمان" : "Open search and commands"}>
+          <button ref={mobileSearchButtonRef} className="search" onClick={(event) => openPalette(event.currentTarget)} aria-label={fa ? "بازکردن جست‌وجو و فرمان" : "Open search and commands"}>
             <SearchIcon size={16} />
             <span>{fa ? "جست‌وجو یا فرمان…" : "Search or run a command…"}</span>
           </button>
